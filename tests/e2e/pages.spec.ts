@@ -97,6 +97,7 @@ test.describe("school life, admissions, facilities, gallery, parents, contact", 
     await form.getByLabel("First name").fill("Zainab");
     await form.getByLabel("Surname").fill("Lawal");
     await form.getByLabel("Date of birth").fill("2019-03-14");
+    await form.getByLabel("Gender").selectOption("Female");
     await form.getByLabel("Class applying for").selectOption("Basic 2");
     await form.getByRole("button", { name: "Continue" }).click();
     await expect(form.getByRole("heading", { name: "Parent or guardian" })).toBeVisible();
