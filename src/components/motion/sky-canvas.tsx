@@ -43,15 +43,16 @@ export function SkyCanvas() {
     const context = canvas?.getContext("2d");
     if (!canvas || !context) return;
 
-    const count = tier === "full" ? 1400 : 520;
-    const frameGap = tier === "full" ? 0 : 33;
+    const count = tier === "full" ? 1400 : 420;
+    // Full tier: the cloud turns continuously. Light tier: it moves only while re-forming, then rests.
+    const continuous = tier === "full";
     const current = new Float32Array(shapePoints(START.shape, count));
     const from = new Float32Array(current);
     let to = shapePoints(START.shape, count);
     const view = { ...START };
     const viewFrom = { ...START };
     let viewTo = { ...START };
-    let morphStart = -MORPH_MS;
+    let morphStart = -MORPH_MS * 2;
 
     const dust = Array.from({ length: tier === "full" ? 90 : 40 }, (_, i) => {
       const a = Math.sin(i * 12.9898) * 43758.5453;
@@ -81,7 +82,7 @@ export function SkyCanvas() {
         context.fillRect(speck.x * width, y, 1.6 * speck.depth, 1.6 * speck.depth);
       }
 
-      const progress = Math.min(1, (now - morphStart) / MORPH_MS);
+      const progress = Math.min(1, (performance.now() - morphStart) / MORPH_MS);
       const eased = easeInOut(progress);
       view.cx = viewFrom.cx + (viewTo.cx - viewFrom.cx) * eased;
       view.cy = viewFrom.cy + (viewTo.cy - viewFrom.cy) * eased;
@@ -123,8 +124,10 @@ export function SkyCanvas() {
       viewTo = target;
       morphStart = performance.now();
       if (tier === "none") {
-        morphStart = -MORPH_MS;
+        morphStart = -MORPH_MS * 2;
         draw(0);
+      } else if (!continuous) {
+        start();
       }
     };
 
@@ -155,18 +158,15 @@ export function SkyCanvas() {
     }
 
     let frame = 0;
-    let last = 0;
     const loop = (now: number) => {
-      frame = requestAnimationFrame(loop);
-      if (now - last < frameGap) return;
-      last = now;
-      draw(now);
+      draw(continuous ? now : 0);
+      if (continuous || now - morphStart < MORPH_MS) frame = requestAnimationFrame(loop);
     };
-    const start = () => {
+    function start() {
       cancelAnimationFrame(frame);
       if (tier === "none") draw(0);
       else if (!document.hidden) frame = requestAnimationFrame(loop);
-    };
+    }
     const onVisibility = () => (document.hidden ? cancelAnimationFrame(frame) : start());
     document.addEventListener("visibilitychange", onVisibility);
 

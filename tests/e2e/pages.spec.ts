@@ -76,6 +76,7 @@ test.describe("school life, admissions, facilities, gallery, parents, contact", 
   test("admissions has FAQ data and a form with a label on every field and no file upload", async ({ page }) => {
     await page.goto("/admissions");
     expect(await jsonLdTypes(page)).toContain("FAQPage");
+    await page.locator("#apply").scrollIntoViewIfNeeded();
     const form = page.locator("#apply form");
     await expect(form).toBeVisible();
     await expect(form.locator('input[type="file"]')).toHaveCount(0);
@@ -91,6 +92,7 @@ test.describe("school life, admissions, facilities, gallery, parents, contact", 
 
   test("the application form moves through its steps and reports missing fields", async ({ page }) => {
     await page.goto("/admissions");
+    await page.locator("#apply").scrollIntoViewIfNeeded();
     const form = page.locator("#apply form");
     await form.getByRole("button", { name: "Continue" }).click();
     await expect(form.getByText("Enter the child's first name")).toBeVisible();
@@ -122,6 +124,7 @@ test.describe("school life, admissions, facilities, gallery, parents, contact", 
     await page.goto("/contact");
     await expect(page.locator('a[href*="10.44900227,7.46425266"]').first()).toBeVisible();
     await expect(page.locator("#visit")).toBeVisible();
+    await page.locator("#enquiry").scrollIntoViewIfNeeded();
     await expect(page.locator("#enquiry form")).toBeVisible();
   });
 

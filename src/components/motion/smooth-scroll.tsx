@@ -36,7 +36,7 @@ export function SmoothScroll() {
 
   // Pinned scenes change the page height; measure again once fonts and images have settled.
   useEffect(() => {
-    if (tier === "none") return;
+    if (tier !== "full") return;
     let cancelled = false;
     const refresh = () => loadGsap().then(({ ScrollTrigger }) => !cancelled && ScrollTrigger.refresh());
     document.fonts?.ready.then(refresh);

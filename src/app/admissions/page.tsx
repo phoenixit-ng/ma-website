@@ -1,4 +1,4 @@
-import { ApplicationForm } from "@/components/forms/application-form";
+import { LazyForm } from "@/components/forms/lazy-form";
 import { Block, FaqList } from "@/components/site/blocks";
 import { PageBanner } from "@/components/site/page-banner";
 import { Button } from "@/components/ui/button";
@@ -99,7 +99,7 @@ export default function AdmissionsPage() {
             <p className="type-lead mt-4 mb-10 max-w-[52ch]">
               Four short steps. The school office will call you once your application arrives.
             </p>
-            <ApplicationForm />
+            <LazyForm kind="application" />
           </Panel>
         </div>
       </section>

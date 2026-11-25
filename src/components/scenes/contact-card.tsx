@@ -1,4 +1,4 @@
-import { VisitForm } from "@/components/forms/visit-form";
+import { LazyForm } from "@/components/forms/lazy-form";
 import { Panel } from "@/components/ui/panel";
 import { Reveal } from "@/components/motion/reveal";
 import { getSite } from "@/lib/content";
@@ -43,7 +43,7 @@ export function ContactCard({
                 {site.email}
               </a>
             </div>
-            <VisitForm />
+            <LazyForm kind="visit" />
           </Panel>
         </Reveal>
       </div>

@@ -25,7 +25,8 @@ export function WordFill({ text, as: Tag = "p", className, manual }: WordFillPro
 
   useEffect(() => {
     const node = ref.current;
-    if (!node || tier === "none" || manual) return;
+    // Desktop only: phones show the sentence at full strength and never load the animation library.
+    if (!node || tier !== "full" || manual) return;
     let revert = () => {};
     let cancelled = false;
     loadGsap().then(({ gsap }) => {

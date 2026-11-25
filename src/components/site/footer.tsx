@@ -76,12 +76,12 @@ export function Footer() {
         </div>
       </div>
 
-      <p
+      {/* Decoration: drawn from a data attribute so it is not read, selected or checked as text. */}
+      <div
         aria-hidden
-        className="pointer-events-none -mb-[0.16em] select-none whitespace-nowrap text-center font-display text-[clamp(2.6rem,11.2vw,11.5rem)] leading-[0.8] font-extrabold tracking-tight text-blue-100"
-      >
-        {site.motto}
-      </p>
+        data-text={site.motto}
+        className="pointer-events-none -mb-[0.16em] select-none whitespace-nowrap text-center font-display text-[clamp(2.6rem,11.2vw,11.5rem)] leading-[0.8] font-extrabold tracking-tight text-blue-100 before:content-[attr(data-text)]"
+      />
     </footer>
   );
 }

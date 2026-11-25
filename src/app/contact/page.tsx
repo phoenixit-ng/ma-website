@@ -1,4 +1,4 @@
-import { EnquiryForm } from "@/components/forms/enquiry-form";
+import { LazyForm } from "@/components/forms/lazy-form";
 import { ContactCard } from "@/components/scenes/contact-card";
 import { Block } from "@/components/site/blocks";
 import { PageBanner } from "@/components/site/page-banner";
@@ -78,7 +78,7 @@ export default function ContactPage() {
               Tell us what you need and the right person at the school will reply.
             </p>
           </div>
-          <EnquiryForm />
+          <LazyForm kind="enquiry" />
         </div>
       </Block>
     </>

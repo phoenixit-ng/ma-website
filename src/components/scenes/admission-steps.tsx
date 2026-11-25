@@ -10,7 +10,8 @@ export type Step = { title: string; text: string };
 
 /**
  * How admission works, as an ordered list. On capable desktops the scene pins and a gold line
- * runs along the steps, lighting each one in turn. Elsewhere it is a plain list at full strength.
+ * runs along the steps, lighting each marker and title in turn. Text is never dimmed, because
+ * faded body text fails contrast. Elsewhere it is a plain list with every step lit.
  */
 export function AdmissionSteps({ steps }: { steps: Step[] }) {
   const ref = useRef<HTMLElement>(null);
@@ -21,7 +22,6 @@ export function AdmissionSteps({ steps }: { steps: Step[] }) {
     const items = select("[data-step]");
     const light = (index: number) => items.forEach((item, i) => item.toggleAttribute("data-lit", i <= index));
     light(0);
-    gsap.set(items.slice(1), { opacity: 0.32 });
     gsap.set(select("[data-step-line]"), { scaleX: 0, transformOrigin: "left center" });
 
     const timeline = gsap.timeline({
@@ -36,7 +36,6 @@ export function AdmissionSteps({ steps }: { steps: Step[] }) {
       },
     });
     timeline.to(select("[data-step-line]"), { scaleX: 1, duration: count }, 0);
-    items.slice(1).forEach((item, index) => timeline.to(item, { opacity: 1, duration: 0.5 }, index + 0.6));
   });
 
   return (
@@ -62,7 +61,7 @@ export function AdmissionSteps({ steps }: { steps: Step[] }) {
                   aria-hidden
                   className="block size-5 rounded-full border-[3px] border-blue-200 bg-white transition-colors duration-300 group-data-[lit]/step:border-gold group-data-[lit]/step:bg-gold"
                 />
-                <h3 className="type-title mt-5 text-ink">{step.title}</h3>
+                <h3 className="type-title mt-5 text-ink transition-colors duration-300 group-data-[lit]/step:text-brand">{step.title}</h3>
                 <p className="mt-2 max-w-[30ch] text-ink-soft">{step.text}</p>
               </li>
             ))}
