@@ -1,6 +1,6 @@
 # Manna Academy website: design
 
-Date: 25 November 2026. Status: awaiting approval.
+Date: 25 November 2026. Status: approved by the client on 25 November 2026, with the theme changed to light.
 
 ## Intent
 
@@ -43,25 +43,25 @@ The site launches with its own content. The Smart School portal is connected aft
 1. **Rings (light, institutional).** The seal's rings carry the page on a blue and white layout in the kit's serif. Rejected by the client as not striking enough.
 2. **Ribbon journey (playful, colour per stage).** Rejected for the same reason.
 3. **Campus (photo-led).** Rejected. It also leans hardest on the weak photos.
-4. **Night sky (after prichard.hu).** Dark navy page, particle cloud, heavy sans headlines, glowing media. The client called it "okay".
-5. **Chosen: 4 as the base, with the signature parts of 1.** The client picked this combination. It keeps the drama of the dark page and adds devices that come from Manna's own emblem, so the site does not read as a copy of the reference.
+4. **Night sky (after prichard.hu).** Navy page, particle cloud, heavy sans headlines, glowing media. The client called it "okay".
+5. **Chosen: 4 as the base, with the signature parts of 1.** The client picked this combination. The client then asked for it in a light theme. It keeps the staging of that page and adds devices that come from Manna's own emblem, so the site does not read as a copy of the reference.
 
 A working sketch of 4 is at `concept-preview/index.html` in the project folder (also published as a private artifact). It is a throwaway: nothing in it is reused as code.
 
 ## Look and motion
 
-Design read: marketing site for a Nigerian-British school, for parents and prospective families, in a dark cinematic language. Dials: variance 8, motion 8, density 3.
+Design read: marketing site for a Nigerian-British school, for parents and prospective families, in a bright cinematic language. Dials: variance 8, motion 8, density 3.
 
-- **Theme.** One dark theme for the whole site: near-black navy background, Manna Blue glow, gold as the single accent. No light mode. This departs from the kit's light website system and is a client decision.
-- **Type.** A heavy geometric sans for display (Outfit in the sketch; builder may propose another of the same character) and Source Sans 3 from the kit for body text. Uppercase two-tone section headlines, white then sky blue. Gold marks one word in the hero.
-- **Persistent layer.** A fixed canvas behind the page: drifting stars and one particle cloud in blue and gold that re-forms into shapes from the emblem (tilted rings, cube, star, sphere) as sections come into view.
+- **Theme.** One light theme for the whole site (client decision): white and pale blue backgrounds from the kit tokens, Scholar Navy text, Manna Blue for headlines and glows, gold as the single accent. No dark mode. The scenes, motion and layout of the approved sketch carry over; only the palette is inverted. Glows become soft blue-tinted shadows, and the glass navigation and contact card become frosted white panels.
+- **Type.** A heavy geometric sans for display (Outfit in the sketch; builder may propose another of the same character) and Source Sans 3 from the kit for body text. Uppercase two-tone section headlines, navy then Manna Blue. Gold marks one word in the hero.
+- **Persistent layer.** A fixed canvas behind the page: faint drifting dots and one particle cloud in Manna Blue and gold on the light background that re-forms into shapes from the emblem (tilted rings, cube, star, sphere) as sections come into view.
 
 Home page scenes, in order:
 
 1. **Preloader.** The crest, under 1.5 s, skipped on repeat visits in the same session.
 2. **Hero.** "Expanding minds" with the gold seal rings. As the visitor scrolls, the rings widen and a round window in their centre opens onto campus photos. (From concept 1.)
 3. **Ring wipe.** A ring grows from the window to cover the screen and reveals the next scene. Used once more, between the stages and the photo rail. (From concept 1.)
-4. **Statement.** A short paragraph about the school that fills from dim to white word by word. (From concept 1.)
+4. **Statement.** A short paragraph about the school that fills from pale to navy word by word. (From concept 1.)
 5. **Growing media card.** A glowing card grows from small to full screen, steps through campus, laboratories and library, then shrinks away.
 6. **Stages.** Pinned scene. A 3D cube with a photo on each face turns one face for each of the four school stages while the headline and text change beside it. (Cube from concept 1, staging from 4.)
 7. **Inside the school.** A sideways photo rail with arrow buttons and keyboard support.
@@ -105,14 +105,14 @@ Every old WordPress URL gets a permanent redirect to its nearest new page. The f
 - **Local search.** Stage and admissions pages are written around what parents type: private school in Kaduna, nursery school in Sabo GRA, British curriculum school in Kaduna, and similar. Headings and FAQ questions use those phrases where they read naturally. Name, address and phone match the Google Business Profile exactly.
 - **Files.** `sitemap.xml` with an image sitemap, `robots.txt`, web manifest, favicons from the kit.
 - **Speed.** Targets on a throttled mobile test: LCP under 2.5 s, INP under 200 ms, CLS under 0.1. Hero text is the LCP element, not an image or the canvas. Fonts are self-hosted and preloaded. Images are served as AVIF or WebP at the sizes the kit provides.
-- **Accessibility.** WCAG 2.2 AA: contrast on the dark theme, visible focus, skip link, keyboard paths through every pinned scene, alt text from the photo manifest.
+- **Accessibility.** WCAG 2.2 AA: contrast on the light theme (gold is never used for text on white), visible focus, skip link, keyboard paths through every pinned scene, alt text from the photo manifest.
 - **After launch (owner: Phoenix).** Google Search Console and Bing Webmaster verification, sitemap submission, removal requests for the spam URLs, Google Business Profile check.
 
 ## Content and data
 
 - A typed content layer in `src/content/`: site facts (generated from the kit's `brand.py` data), pages, stages, facilities, news, events, FAQ.
 - Pages read content only through functions in `src/lib/content/` (for example `getNews()`, `getEvents()`, `getStage(slug)`). Today these read local files. Later they call the portal's connection module. Page code does not change.
-- Forms (visit request, enquiry, application) validate on the client and the server and post to route handlers. Until the portal is connected, each submission is emailed to info@mannaacademy.sch.ng through a transactional mail service and the visitor sees a clear sent or failed state. Spam protection: honeypot field, rate limit, and Cloudflare Turnstile.
+- Forms (visit request, enquiry, application) validate on the client and the server and post to route handlers. Until the portal is connected, each submission is emailed to info@mannaacademy.sch.ng through the school's cPanel mailbox over SMTP and the visitor sees a clear sent or failed state. Spam protection: honeypot field, rate limit, and Cloudflare Turnstile.
 - Unconfirmed facts appear in the content files as `[bracketed placeholders]` and are listed in `docs/content-to-confirm.md`. Each page has a `published` flag. An unpublished page is left out of navigation, the sitemap and the build output. A build check fails production deploys only if a placeholder remains on a published page, so missing school content hides a page instead of blocking launch.
 
 ## Decisions added after the builder review (designer's calls unless marked)
@@ -122,7 +122,7 @@ Every old WordPress URL gets a permanent redirect to its nearest new page. The f
 - **Portal-shaped content types.** News and event types mirror Smart School's front CMS records (title, slug, date, body as HTML, feature image, plus venue and start and end dates for events). Bodies are sanitised HTML. News and event pages use incremental static regeneration with on-demand revalidation, so portal updates will appear without a rebuild. The application form's fields follow the portal's online admission fields.
 - **Small photos.** No photo is shown sharper than its real size. In the growing media card, the photo sits at up to about 1,100 px wide over a blurred, darkened copy of itself that fills the screen. Cube faces and rail cards stay under 600 px. The Prep-class cube face uses the early years classroom photo. A photo or video shoot would replace these treatments.
 - **Phones.** Core Web Vitals win over motion. Small screens get a second tier: fewer particles or a still sky, no smooth-scroll engine, shorter pins, and the cube replaced by a swipeable set of cards if the frame rate drops.
-- **Client to answer:** where parents check results on launch day, and who owns the Vercel, Cloudflare Turnstile and mail service accounts. Sending form mail from the school's domain needs SPF and DKIM records added at HostGator; existing mail records are not changed.
+- **Credentials needed before launch:** Vercel and Cloudflare access, and the SMTP host, port and password for info@mannaacademy.sch.ng. These go in Vercel environment variables, never in the repo.
 
 ## Stack
 
@@ -131,26 +131,25 @@ Next.js 16 App Router, TypeScript, Tailwind CSS 4, GSAP 3 with ScrollTrigger and
 ## Decided by the client
 
 - Website first, portal connection second.
-- Visual direction: the dark concept combined with concept 1's rings, ring wipe, word fill and cube.
+- Visual direction: the prichard-style concept combined with concept 1's rings, ring wipe, word fill and cube, in light mode.
+- Results checking is decided after the build. `/results` ships unpublished.
+- Accounts: the school's existing paid Vercel and Cloudflare accounts (details to follow). Form mail is sent through the school's cPanel mailbox info@mannaacademy.sch.ng over SMTP.
 - prichard.hu is the reference for feel.
 - Top-tier search performance is a headline requirement.
 - Copy must pass the humanize-output rules.
 
 ## Calls made by the designer (correct any of these)
 
-- Dark theme only, no light mode.
 - Outfit, or a similar heavy sans, for display type, outside the kit.
 - Per-stage pages and separate `/news` and `/events` sections, for search.
 - Cleared photos only; no pupil faces until the school confirms consent.
 - Form submissions go by email until the portal is connected.
-- `/results` links to the existing results page for now. Where that page lives after WordPress is retired is still open.
 
 ## Left to the builder
 
-- Exact display typeface, type scale and spacing tokens for the dark theme, with contrast checks.
+- Exact display typeface, type scale and spacing tokens for the light theme, with contrast checks.
 - Particle counts, shape definitions and scene timings.
 - Component structure, test set-up, and the redirect map.
-- Choice of mail service.
 
 ## Needed from the school
 
