@@ -25,7 +25,7 @@ export function GrowingCard({ items }: { items: GrowingCardItem[] }) {
 
     const timeline = gsap.timeline({
       defaults: { ease: "none" },
-      scrollTrigger: { trigger: root, start: "top top", end: `+=${items.length * 115 + 60}%`, pin: true, scrub: 0.7 },
+      scrollTrigger: { trigger: root, start: "top top", end: `+=${items.length * 115 + 60}%`, pin: select("[data-pin]")[0], scrub: 0.7 },
     });
     timeline.to(frame, { scale: 1, duration: 1.1, ease: "power1.inOut" }, 0);
     slides.slice(1).forEach((slide, index) => {
@@ -65,8 +65,10 @@ export function GrowingCard({ items }: { items: GrowingCardItem[] }) {
       data-cx="0.5"
       data-cy="0.5"
       data-scale="0.6"
-      className="relative grid h-[100dvh] place-items-center overflow-hidden"
+      className="relative"
     >
+      {/* The pin wraps this inner element. Pinning the section itself would move a node React owns. */}
+      <div data-pin className="relative grid h-[100dvh] place-items-center overflow-hidden">
       <h2 className="sr-only">The school in pictures</h2>
       <div
         data-frame
@@ -96,6 +98,7 @@ export function GrowingCard({ items }: { items: GrowingCardItem[] }) {
             </figure>
           );
         })}
+      </div>
       </div>
     </section>
   );

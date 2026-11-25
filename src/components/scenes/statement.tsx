@@ -21,7 +21,7 @@ export function Statement() {
     gsap
       .timeline({
         defaults: { ease: "none" },
-        scrollTrigger: { trigger: root, start: "top top", end: "+=190%", pin: true, scrub: 0.6 },
+        scrollTrigger: { trigger: root, start: "top top", end: "+=190%", pin: select("[data-pin]")[0], scrub: 0.6 },
       })
       .fromTo(select("[data-word]"), { opacity: 0.22 }, { opacity: 1, stagger: 0.08, duration: 0.3 }, 0)
       .to(select("[data-ring-wipe]"), { scale: 1, duration: 1.1, ease: "power2.in" }, ">0.25");
@@ -31,8 +31,10 @@ export function Statement() {
     <section
       ref={ref}
       data-scene="statement"
-      className="relative z-10 min-h-[100dvh] overflow-hidden bg-brand pt-[max(7rem,20vh)] pb-24 text-white"
+      className="relative z-10"
     >
+      {/* The pin wraps this inner element. Pinning the section itself would move a node React owns. */}
+      <div data-pin className="relative z-10 min-h-[100dvh] overflow-hidden bg-brand pt-[max(7rem,20vh)] pb-24 text-white">
       <div className="wrap">
         <h2 className="type-caps">
           Nigerian roots <span className="block text-gold">British standards</span>
@@ -44,6 +46,7 @@ export function Statement() {
         />
       </div>
       <RingWipe to="white" x="50%" y="100%" />
+      </div>
     </section>
   );
 }

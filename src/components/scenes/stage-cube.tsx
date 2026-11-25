@@ -54,7 +54,7 @@ export function StageCube({ stages }: { stages: StageSummary[] }) {
         trigger: root,
         start: "top top",
         end: `+=${count * 90}%`,
-        pin: true,
+        pin: select("[data-pin]")[0],
         scrub: 0.6,
         // Each stage owns an equal share of the scroll, switching as its face comes round.
         onUpdate: (self) => show(Math.min(count - 1, Math.round(self.progress * (count - 1)))),
@@ -100,8 +100,10 @@ export function StageCube({ stages }: { stages: StageSummary[] }) {
       data-cx="0.7"
       data-cy="0.52"
       data-scale="1.15"
-      className="relative h-[100dvh] overflow-hidden"
+      className="relative"
     >
+      {/* The pin wraps this inner element. Pinning the section itself would move a node React owns. */}
+      <div data-pin className="relative h-[100dvh] overflow-hidden">
       <h2 className="sr-only">One school, four stages</h2>
       <div className="wrap grid h-full grid-cols-[1.1fr_0.9fr] items-center gap-[4vw] pt-(--header-h)">
         <div>
@@ -160,6 +162,7 @@ export function StageCube({ stages }: { stages: StageSummary[] }) {
             ))}
           </div>
         </div>
+      </div>
       </div>
     </section>
   );

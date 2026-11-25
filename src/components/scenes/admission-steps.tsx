@@ -30,7 +30,7 @@ export function AdmissionSteps({ steps }: { steps: Step[] }) {
         trigger: root,
         start: "top top",
         end: `+=${count * 45}%`,
-        pin: true,
+        pin: select("[data-pin]")[0],
         scrub: 0.6,
         onUpdate: (self) => light(Math.min(count - 1, Math.floor(self.progress * count))),
       },
@@ -46,8 +46,10 @@ export function AdmissionSteps({ steps }: { steps: Step[] }) {
       data-cx="0.14"
       data-cy="0.8"
       data-scale="0.7"
-      className="relative flex min-h-[100dvh] items-center py-28"
+      className="relative"
     >
+      {/* The pin wraps this inner element. Pinning the section itself would move a node React owns. */}
+      <div data-pin className="relative flex min-h-[100dvh] items-center py-28">
       <div className="wrap">
         <SectionHeading lead="How admission" accent="works" />
 
@@ -76,6 +78,7 @@ export function AdmissionSteps({ steps }: { steps: Step[] }) {
             Read the full admission process
           </Link>
         </div>
+      </div>
       </div>
     </section>
   );

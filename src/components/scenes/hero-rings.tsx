@@ -38,7 +38,7 @@ export function HeroRings() {
     gsap
       .timeline({
         defaults: { ease: "none" },
-        scrollTrigger: { trigger: root, start: "top top", end: "+=300%", pin: true, scrub: 0.6, invalidateOnRefresh: true },
+        scrollTrigger: { trigger: root, start: "top top", end: "+=300%", pin: select("[data-pin]")[0], scrub: 0.6, invalidateOnRefresh: true },
       })
       .to(select("[data-hero-copy]"), { autoAlpha: 0, y: -70, duration: 0.6, ease: "power1.in" }, 0.1)
       .to(orb, { x: toCentre, duration: 1.1, ease: "power2.inOut" }, 0.1)
@@ -66,8 +66,10 @@ export function HeroRings() {
       data-cx-sm="0.5"
       data-cy-sm="0.7"
       data-scale-sm="1.15"
-      className="relative overflow-hidden"
+      className="relative"
     >
+      {/* The pin wraps this inner element. Pinning the section itself would move a node React owns. */}
+      <div data-pin className="relative overflow-hidden">
       <div className="wrap relative z-10 grid min-h-[100dvh] items-start gap-10 pt-[calc(var(--header-h)+1.5rem)] pb-12 md:h-[100dvh] md:grid-cols-[1.05fr_0.95fr] md:items-center md:gap-6 md:pt-(--header-h) md:pb-0">
         <div data-hero-copy className="max-w-[40rem]">
           <h1 className="type-hero hero-rise text-ink">
@@ -135,6 +137,7 @@ export function HeroRings() {
       ))}
 
       <RingWipe to="brand" x="50%" y="52%" />
+      </div>
     </section>
   );
 }

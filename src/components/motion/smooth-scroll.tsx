@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { loadGsap } from "@/lib/motion/gsap";
 import { useMotionTier } from "./use-motion-tier";
 
@@ -9,6 +9,7 @@ import { useMotionTier } from "./use-motion-tier";
 export function SmoothScroll() {
   const tier = useMotionTier();
   const pathname = usePathname();
+  const engine = useRef<{ scrollTo: (target: number, options: { immediate: boolean; force: boolean }) => void } | null>(null);
 
   useEffect(() => {
     if (tier !== "full") return;
@@ -22,7 +23,9 @@ export function SmoothScroll() {
       lenis.on("scroll", ScrollTrigger.update);
       gsap.ticker.add(onTick);
       gsap.ticker.lagSmoothing(0);
+      engine.current = lenis;
       cleanup = () => {
+        engine.current = null;
         gsap.ticker.remove(onTick);
         lenis.destroy();
       };
@@ -33,6 +36,14 @@ export function SmoothScroll() {
       cleanup();
     };
   }, [tier]);
+
+  // A new page starts at the top. The smooth-scroll engine remembers its own position, so it has to
+  // be told; otherwise it carries the old page's scroll offset into the new one.
+  useEffect(() => {
+    if (window.location.hash) return;
+    engine.current?.scrollTo(0, { immediate: true, force: true });
+    window.scrollTo(0, 0);
+  }, [pathname]);
 
   // Pinned scenes change the page height; measure again once fonts and images have settled.
   useEffect(() => {
