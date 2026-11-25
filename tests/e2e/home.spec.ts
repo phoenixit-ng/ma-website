@@ -126,6 +126,14 @@ test("the photo rail moves with its button and with the arrow key", async ({ pag
   expect(await left()).toBe(0);
   await page.locator("[data-scene='rail']").getByRole("button", { name: "Next photos" }).click();
   await expect.poll(left).toBeGreaterThan(100);
+  // Let the first smooth scroll settle on its snap point before pressing the key.
+  await expect
+    .poll(async () => {
+      const before = await left();
+      await page.waitForTimeout(250);
+      return (await left()) === before;
+    })
+    .toBe(true);
   const afterButton = await left();
   await rail.focus();
   await page.keyboard.press("ArrowRight");
