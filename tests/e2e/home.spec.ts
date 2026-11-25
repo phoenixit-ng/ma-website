@@ -88,3 +88,75 @@ test("stacked photos reveal as they scroll into view on a phone", async ({ page 
     )
     .toBe(true);
 });
+
+test("every stage is a heading that links to its page", async ({ page }) => {
+  await page.goto("/");
+  const stages = page.locator("[data-scene='stages']");
+  const expected = [
+    ["Prep-class and Nursery", "/academics/prep-class-and-nursery"],
+    ["Primary", "/academics/primary"],
+    ["Junior secondary", "/academics/junior-secondary"],
+    ["Senior secondary", "/academics/senior-secondary"],
+  ];
+  for (const [name, href] of expected) {
+    await expect(stages.getByRole("heading", { name: new RegExp(`^${name}`), includeHidden: true })).toHaveCount(1);
+    await expect(stages.locator(`a[href="${href}"]`)).toHaveCount(1);
+  }
+});
+
+test("stage buttons give keyboard users a way through the pinned scene", async ({ page }) => {
+  await page.goto("/");
+  const stages = page.locator("[data-scene='stages']");
+  await stages.scrollIntoViewIfNeeded();
+  const button = stages.getByRole("button", { name: "Show Junior secondary" });
+  await expect(button).toBeVisible({ timeout: 15_000 });
+  await button.focus();
+  await page.keyboard.press("Enter");
+  await expect(stages.getByRole("heading", { name: /^Junior secondary/ })).toBeVisible();
+  await expect(stages.locator('a[href="/academics/junior-secondary"]')).toBeVisible();
+});
+
+test("the photo rail moves with its button and with the arrow key", async ({ page }) => {
+  await page.goto("/");
+  const rail = page.locator("[data-scene='rail'] [data-rail]");
+  await rail.scrollIntoViewIfNeeded();
+  const left = () => rail.evaluate((node) => node.scrollLeft);
+  expect(await left()).toBe(0);
+  await page.locator("[data-scene='rail']").getByRole("button", { name: "Next photos" }).click();
+  await expect.poll(left).toBeGreaterThan(100);
+  const afterButton = await left();
+  await rail.focus();
+  await page.keyboard.press("ArrowRight");
+  await expect.poll(left).toBeGreaterThan(afterButton + 50);
+});
+
+test("admission steps are an ordered list of four", async ({ page }) => {
+  await page.goto("/");
+  const items = page.locator("[data-scene='steps'] ol > li");
+  await expect(items).toHaveCount(4);
+  await expect(items.first()).toContainText("Visit");
+});
+
+test("the news scene stays hidden until there are three items", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "Latest news" })).toHaveCount(0);
+});
+
+test("the contact card carries the school's details and a labelled form", async ({ page }) => {
+  await page.goto("/");
+  const contact = page.locator("[data-scene='contact']");
+  await expect(contact).toContainText("info@mannaacademy.sch.ng");
+  await expect(contact).toContainText("0802 271 4004");
+  await expect(contact.getByLabel("Your name")).toBeVisible();
+  await expect(contact.getByLabel("Phone number")).toBeVisible();
+  await expect(contact.getByRole("button", { name: "Request a visit" })).toBeVisible();
+});
+
+test("the visit form reports missing fields beside them", async ({ page }) => {
+  await page.goto("/");
+  const contact = page.locator("[data-scene='contact']");
+  await contact.getByRole("button", { name: "Request a visit" }).click();
+  await expect(contact.getByText("Enter your name")).toBeVisible();
+  await expect(contact.getByText("Enter a phone number we can reach you on")).toBeVisible();
+  await expect(contact.getByLabel("Your name")).toHaveAttribute("aria-invalid", "true");
+});

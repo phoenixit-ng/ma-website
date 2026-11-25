@@ -78,7 +78,7 @@ export function Footer() {
 
       <p
         aria-hidden
-        className="pointer-events-none -mb-[0.16em] select-none whitespace-nowrap text-center font-display text-[clamp(3.4rem,13.4vw,13rem)] leading-[0.8] font-extrabold tracking-tight text-blue-100"
+        className="pointer-events-none -mb-[0.16em] select-none whitespace-nowrap text-center font-display text-[clamp(2.6rem,11.2vw,11.5rem)] leading-[0.8] font-extrabold tracking-tight text-blue-100"
       >
         {site.motto}
       </p>

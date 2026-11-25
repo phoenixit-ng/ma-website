@@ -14,6 +14,7 @@ export function SectionHeading({ lead, accent, as: Tag = "h2", size = "lg", clas
   return (
     <Tag id={id} className={cn(size === "lg" ? "type-caps" : "type-caps-sm", "text-ink", className)}>
       {lead}
+      {accent ? " " : null}
       {accent ? <span className="block text-brand">{accent}</span> : null}
     </Tag>
   );
