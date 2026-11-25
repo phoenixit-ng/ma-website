@@ -154,3 +154,29 @@ Next.js 16 App Router, TypeScript, Tailwind CSS 4, GSAP 3 with ScrollTrigger and
 ## Needed from the school
 
 Founding year and story, principal's welcome and portrait, stage details (ages, subjects, examinations), admissions process and requirements, fees policy for publication, office hours, privacy notice, real news and events, consent status for pupil photos, and better photography or video if a shoot is possible.
+
+## Alignment with the master implementation blueprint
+
+Added 25 November 2026 after the client supplied `Manna_Academy_Master_Implementation_Blueprint.docx` (version 1.0). The blueprint is the programme-level reference; this document is the website build inside it. Where the two differ, the client's direct instructions in this project win, then the blueprint, then this document.
+
+Adopted from the blueprint:
+
+- **Pages.** Add `/school-life` (campus and facilities, sports, arts and music, robotics, clubs, health and welfare, galleries) and `/parents` (portal link, results route, policies, downloads, announcements). `/about` covers history, mission, vision and values, leadership and "why Manna". `/academics` adds the curriculum and the academic calendar. News and media covers news, blog posts, events and announcements with category filters. Sections with no confirmed content stay hidden until the school supplies it.
+- **Entry points.** Apply, Contact, Parent Portal and Check Results are reachable from the header or the mobile menu on every page.
+- **No blocking intro.** The full-screen preloader from the sketch is dropped. The crest animates in as part of the hero, over content that is already painted.
+- **Quality targets.** Lighthouse mobile performance 90 or higher, SEO 95 or higher, accessibility 95 or higher on the home, admissions and one stage page. WCAG 2.2 AA. Heavy pinning is off on phones and low-power devices.
+- **Search hygiene.** `/results`, application tracking and any preview route are `noindex` and left out of the sitemap.
+- **Forms.** React Hook Form with Zod. Submissions go through one server-side adapter per form. The adapter sends email today and will call the portal's `POST /enquiries` and `POST /admissions/apply` later. The interim application form takes no document uploads, because private files must only be stored in the portal.
+- **Portal boundary, prepared now.** Content types follow the blueprint's proposed `/api/v1/public/*` projections (stable ID, slug, summary, sanitised body, ISO 8601 dates, category, featured media with alt text, SEO title and description). The site ships a `POST /api/revalidate` endpoint that checks an HMAC signature, a timestamp window and an event ID before refreshing cached pages. Server-only variables: `PORTAL_API_URL`, `PORTAL_API_SECRET`, `REVALIDATION_SECRET`.
+- **Security headers.** Content Security Policy, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` and frame restrictions set in `next.config.ts`.
+- **Delivery.** `main` is production, `develop` is staging, work happens on `feature/*`. A GitHub workflow runs lint, type check, unit tests and end-to-end tests on every pull request.
+
+Differences left as they are, on the client's instruction:
+
+- The blueprint puts portal-managed content and integrated admissions in the launch scope. The client asked to build the website first and connect it afterwards, so the site launches on local content and email delivery.
+- The blueprint asks for a secure legacy result route at launch. The client will decide results checking after the build.
+
+To confirm with the school:
+
+- The blueprint lists the stages as Crèche, Nursery, Primary and Secondary. The school's letterhead says Prep-class, Nursery, Basic 1 to 9 and SS 1 to 3. The site uses the letterhead wording.
+- Cambridge status. The site makes no Cambridge claim until the school confirms it.
