@@ -153,6 +153,8 @@ test("the contact card carries the school's details and a labelled form", async 
 });
 
 test("the visit form reports missing fields beside them", async ({ page }) => {
+  // Reduced motion removes pinning and smooth scrolling, so the button holds still for the click.
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   const contact = page.locator("[data-scene='contact']");
   await contact.getByRole("button", { name: "Request a visit" }).click();
