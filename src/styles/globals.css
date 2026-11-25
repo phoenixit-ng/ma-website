@@ -218,3 +218,56 @@ h1, h2, h3 {
     scroll-behavior: auto !important;
   }
 }
+
+/* Article bodies arrive as sanitised HTML from the content layer. */
+.rich {
+  font-size: 1.125rem;
+  line-height: 1.7;
+  color: var(--site-ink-soft);
+}
+.rich > * + * {
+  margin-top: 1.25em;
+}
+.rich h2,
+.rich h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--site-ink);
+  margin-top: 2em;
+}
+.rich h2 {
+  font-size: 1.6rem;
+}
+.rich h3 {
+  font-size: 1.3rem;
+}
+.rich a {
+  color: var(--site-brand);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.rich ul,
+.rich ol {
+  padding-left: 1.4em;
+}
+.rich ul {
+  list-style: disc;
+}
+.rich ol {
+  list-style: decimal;
+}
+.rich li + li {
+  margin-top: 0.4em;
+}
+.rich blockquote {
+  border-left: 3px solid var(--brand-gold);
+  padding-left: 1.2em;
+  color: var(--site-ink);
+}
+.rich img {
+  border-radius: 16px;
+  max-width: 100%;
+  height: auto;
+}
