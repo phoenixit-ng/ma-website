@@ -1,0 +1,133 @@
+/*
+  Manna Academy website styles. Light theme only.
+  Files in ./brand are copies made by scripts/sync-brand.mjs: never edit them here.
+*/
+@import "tailwindcss";
+@import "./brand/manna-tokens.css";
+@import "./brand/manna-theme.css";
+
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("/fonts/source-sans-3-var.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("/fonts/source-sans-3-italic-var.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Site tokens the kit does not define. They point at kit tokens wherever one exists. */
+:root {
+  color-scheme: light;
+  --site-surface: #ffffff;
+  --site-tint: var(--blue-50);
+  --site-ink: var(--brand-navy);
+  --site-ink-soft: var(--color-text-secondary);
+  --site-brand: var(--brand-blue);
+  --site-accent: var(--brand-gold);
+  --site-glow: rgba(0, 67, 150, 0.18);
+  --site-glass: rgba(255, 255, 255, 0.72);
+  --site-glass-border: rgba(0, 67, 150, 0.14);
+  --shadow-glow: 0 30px 80px rgba(0, 67, 150, 0.2), 0 6px 18px rgba(0, 28, 74, 0.08);
+  --z-sky: 0;
+  --z-content: 1;
+  --z-header: 40;
+  --z-overlay: 50;
+  --z-skip: 60;
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+  --header-h: 72px;
+}
+
+@theme inline {
+  --font-display: var(--font-outfit), "Segoe UI", Arial, sans-serif;
+  --font-body: var(--font-sans);
+  --color-ink: var(--site-ink);
+  --color-ink-soft: var(--site-ink-soft);
+  --color-brand: var(--site-brand);
+  --color-gold: var(--site-accent);
+  --color-tint: var(--site-tint);
+  --color-glass: var(--site-glass);
+  --color-glass-border: var(--site-glass-border);
+  --shadow-glow: var(--shadow-glow);
+  --ease-soft: var(--ease-out-soft);
+}
+
+html {
+  scroll-padding-top: calc(var(--header-h) + 16px);
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  background: var(--site-surface);
+  color: var(--site-ink);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  overflow-x: clip;
+}
+h1, h2, h3 {
+  text-wrap: balance;
+}
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+::selection {
+  background: var(--brand-gold);
+  color: var(--brand-navy);
+}
+
+/* Display type: heavy, tight, uppercase two-tone headings are built from these. */
+@utility type-hero {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(3.1rem, 1.6rem + 7.4vw, 9rem);
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+}
+@utility type-caps {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: clamp(2.2rem, 1.2rem + 4.6vw, 5.6rem);
+  line-height: 0.98;
+  letter-spacing: -0.005em;
+}
+@utility type-caps-sm {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: clamp(1.7rem, 1.2rem + 2.2vw, 3.2rem);
+  line-height: 1;
+}
+@utility type-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.35rem, 1.1rem + 1vw, 1.9rem);
+  line-height: 1.15;
+}
+@utility type-lead {
+  font-size: clamp(1.15rem, 1rem + 0.7vw, 1.5rem);
+  line-height: 1.45;
+  color: var(--site-ink-soft);
+}
+@utility wrap {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 4vw, 56px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
