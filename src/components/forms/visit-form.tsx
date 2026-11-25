@@ -1,6 +1,6 @@
 "use client";
 
-import { useId } from "react";
+import { useId, useRef } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { CheckCircleIcon, WarningCircleIcon } from "@phosphor-icons/react";
@@ -9,11 +9,13 @@ import { Chip } from "@/components/ui/chip";
 import { Field } from "@/components/ui/field";
 import { SCHOOL_SECTIONS, visitSchema, type VisitData, type VisitInput } from "@/lib/forms/schemas";
 import { useSubmit } from "./use-submit";
+import { Turnstile } from "./turnstile";
 
 const EMPTY: VisitInput = { name: "", phone: "", email: "", sections: [], message: "", company: "" };
 
 export function VisitForm() {
   const uid = useId();
+  const token = useRef("");
   const {
     register,
     handleSubmit,
@@ -55,7 +57,7 @@ export function VisitForm() {
   }
 
   return (
-    <form noValidate onSubmit={handleSubmit((data) => submit(data))} className="grid gap-5 sm:grid-cols-2">
+    <form noValidate onSubmit={handleSubmit((data) => submit({ ...data, turnstileToken: token.current }))} className="grid gap-5 sm:grid-cols-2">
       <Field id={`${uid}-name`} label="Your name" error={errors.name?.message}>
         {(control) => <input type="text" autoComplete="name" {...control} {...register("name")} />}
       </Field>
@@ -99,6 +101,8 @@ export function VisitForm() {
         <label htmlFor={`${uid}-company`}>Company</label>
         <input id={`${uid}-company`} type="text" tabIndex={-1} autoComplete="off" {...register("company")} />
       </div>
+
+      <Turnstile onToken={(value) => (token.current = value)} />
 
       <div className="flex flex-col gap-3 sm:col-span-2">
         <Button type="submit" variant="brand" size="lg" disabled={sending} className="w-full sm:w-auto sm:self-start">

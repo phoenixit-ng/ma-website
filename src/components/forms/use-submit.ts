@@ -20,7 +20,7 @@ export function useSubmit<T>(endpoint: string, onFieldErrors?: (errors: Record<s
   const [state, setState] = useState<SubmitState>({ status: "idle" });
 
   const submit = useCallback(
-    async (data: T) => {
+    async (data: T & { turnstileToken?: string }) => {
       setState({ status: "sending" });
       try {
         const response = await fetch(endpoint, {

@@ -10,6 +10,7 @@ import { cn } from "@/lib/cn";
 import { formatDate } from "@/lib/dates";
 import { applicationSchema, ENTRY_CLASSES, type ApplicationData, type ApplicationInput } from "@/lib/forms/schemas";
 import { useSubmit } from "./use-submit";
+import { Turnstile } from "./turnstile";
 
 const EMPTY = {
   firstName: "",
@@ -38,6 +39,7 @@ const STEPS: { title: string; fields: FieldPath<ApplicationInput>[] }[] = [
 /** The online application: four short steps, validated one step at a time. No documents are uploaded. */
 export function ApplicationForm() {
   const uid = useId();
+  const token = useRef("");
   const [step, setStep] = useState(0);
   const heading = useRef<HTMLHeadingElement>(null);
   const {
@@ -114,7 +116,7 @@ export function ApplicationForm() {
   const pane = (index: number) => cn("grid gap-5 sm:grid-cols-2", step !== index && "hidden");
 
   return (
-    <form noValidate onSubmit={handleSubmit((data) => submit(data))}>
+    <form noValidate onSubmit={handleSubmit((data) => submit({ ...data, turnstileToken: token.current }))}>
       <ol aria-label="Application steps" className="mb-8 grid grid-cols-4 gap-2">
         {STEPS.map((entry, index) => (
           <li key={entry.title} aria-current={index === step ? "step" : undefined}>
@@ -247,6 +249,12 @@ export function ApplicationForm() {
         <label htmlFor={`${uid}-company`}>Company</label>
         <input id={`${uid}-company`} type="text" tabIndex={-1} autoComplete="off" {...register("company")} />
       </div>
+
+      {last ? (
+        <div className="mt-6">
+          <Turnstile onToken={(value) => (token.current = value)} />
+        </div>
+      ) : null}
 
       <div className="mt-8 flex flex-wrap items-center gap-3">
         {step > 0 ? (

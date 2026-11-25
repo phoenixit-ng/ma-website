@@ -162,3 +162,17 @@ test("the visit form reports missing fields beside them", async ({ page }) => {
   await expect(contact.getByText("Enter a phone number we can reach you on")).toBeVisible();
   await expect(contact.getByLabel("Your name")).toHaveAttribute("aria-invalid", "true");
 });
+
+test("when delivery fails the visitor is told, given the phone number, and keeps what they typed", async ({ page }) => {
+  // The test server has no SMTP settings, which is exactly the "mail is down" case.
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const contact = page.locator("[data-scene='contact']");
+  await contact.getByLabel("Your name").fill("Ngozi Eze");
+  await contact.getByLabel("Phone number").fill("0809 044 4402");
+  await contact.getByRole("button", { name: "Request a visit" }).click();
+  const alert = contact.getByRole("alert");
+  await expect(alert).toContainText("call the school office on 0802 271 4004");
+  await expect(contact.getByLabel("Your name")).toHaveValue("Ngozi Eze");
+  await expect(contact.getByRole("button", { name: "Request a visit" })).toBeEnabled();
+});
