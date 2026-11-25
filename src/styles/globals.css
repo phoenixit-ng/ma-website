@@ -86,7 +86,7 @@ h1, h2, h3 {
 @utility type-hero {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: clamp(3.1rem, 1.6rem + 7.4vw, 9rem);
+  font-size: clamp(3.1rem, 1rem + 7.6vw, 8rem);
   line-height: 0.95;
   letter-spacing: -0.025em;
 }
@@ -115,6 +115,7 @@ h1, h2, h3 {
   font-size: clamp(1.15rem, 1rem + 0.7vw, 1.5rem);
   line-height: 1.45;
   color: var(--site-ink-soft);
+  text-wrap: pretty;
 }
 @utility wrap {
   width: 100%;
@@ -131,8 +132,7 @@ h1, h2, h3 {
   .js [data-reveal] {
     transition:
       opacity 0.9s var(--ease-out-soft) var(--reveal-delay, 0ms),
-      translate 0.9s var(--ease-out-soft) var(--reveal-delay, 0ms),
-      clip-path 1.1s var(--ease-out-soft) var(--reveal-delay, 0ms);
+      translate 0.9s var(--ease-out-soft) var(--reveal-delay, 0ms);
   }
   .js [data-reveal="up"]:not([data-revealed]) {
     opacity: 0;
@@ -141,11 +141,60 @@ h1, h2, h3 {
   .js [data-reveal="fade"]:not([data-revealed]) {
     opacity: 0;
   }
-  .js [data-reveal="clip"]:not([data-revealed]) {
-    clip-path: inset(0 0 100% 0 round 24px);
+  /*
+    The clip goes on the child, never on the observed element: a fully clipped element does not
+    count as intersecting, so it would never be revealed.
+  */
+  .js [data-reveal="clip"] > * {
+    clip-path: inset(0 0 0 0);
+    transition: clip-path 1.1s var(--ease-out-soft) var(--reveal-delay, 0ms);
   }
-  .js [data-reveal="clip"] {
-    clip-path: inset(0 0 0 0 round 24px);
+  .js [data-reveal="clip"]:not([data-revealed]) > * {
+    clip-path: inset(0 0 100% 0);
+  }
+}
+
+/* Hero entrance. Transform-only on the headline so it is painted from the first frame. */
+.hero-mark {
+  font-weight: 800;
+  padding-inline: 0.05em;
+  margin-inline: -0.05em;
+  background: linear-gradient(transparent 66%, var(--brand-gold) 66% 91%, transparent 91%) no-repeat left / 100% 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-rise {
+    animation: hero-rise 0.9s var(--ease-out-soft) both;
+  }
+  .hero-fade {
+    animation: hero-fade 0.9s var(--ease-out-soft) both;
+  }
+  .hero-mark {
+    animation: hero-mark 0.8s var(--ease-out-soft) 0.45s both;
+  }
+  .hero-draw {
+    stroke-dasharray: 1;
+    animation: hero-draw 1.5s var(--ease-out-soft) both;
+  }
+}
+@keyframes hero-rise {
+  from {
+    translate: 0 0.35em;
+  }
+}
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+  }
+}
+@keyframes hero-mark {
+  from {
+    background-size: 0% 100%;
+  }
+}
+@keyframes hero-draw {
+  from {
+    stroke-dashoffset: 1;
   }
 }
 

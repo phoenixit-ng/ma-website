@@ -15,13 +15,17 @@ const START: Target = { shape: "sphere", cx: 0.72, cy: 0.52, scale: 1 };
 
 const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
+/** Reads a section's cloud settings. The -sm variants apply on narrow screens. */
 function readTarget(section: HTMLElement): Target {
-  const { shape, cx, cy, scale } = section.dataset;
+  const data = section.dataset;
+  const narrow = window.innerWidth < 768;
+  const pick = (wide: string | undefined, small: string | undefined, fallback: number) =>
+    Number((narrow ? small ?? wide : wide) ?? fallback);
   return {
-    shape: (SHAPES as readonly string[]).includes(shape ?? "") ? (shape as Shape) : "sphere",
-    cx: Number(cx ?? 0.5),
-    cy: Number(cy ?? 0.5),
-    scale: Number(scale ?? 1),
+    shape: (SHAPES as readonly string[]).includes(data.shape ?? "") ? (data.shape as Shape) : "sphere",
+    cx: pick(data.cx, data.cxSm, 0.5),
+    cy: pick(data.cy, data.cySm, 0.5),
+    scale: pick(data.scale, data.scaleSm, 1),
   };
 }
 

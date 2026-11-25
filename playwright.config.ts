@@ -5,6 +5,9 @@ const port = Number(process.env.E2E_PORT ?? 3210);
 export default defineConfig({
   testDir: "tests/e2e",
   fullyParallel: true,
+  // Scroll scenes are heavy; a few workers keep timings honest on a busy machine.
+  workers: Number(process.env.E2E_WORKERS ?? 2),
+  timeout: 60_000,
   retries: 0,
   reporter: [["list"]],
   use: {

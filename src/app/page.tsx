@@ -1,11 +1,22 @@
+import { GrowingCard } from "@/components/scenes/growing-card";
+import { HeroRings } from "@/components/scenes/hero-rings";
+import { Statement } from "@/components/scenes/statement";
 import { pageMetadata } from "@/lib/seo/metadata";
 
 export const metadata = pageMetadata("/");
 
+const CAMPUS = [
+  { stem: "manna-campus-forecourt", label: "The campus" },
+  { stem: "manna-lab-chemistry-wall", label: "The laboratories" },
+  { stem: "manna-library-wide", label: "The library" },
+];
+
 export default function HomePage() {
   return (
-    <section data-shape="rings" data-cx="0.72" data-cy="0.52" data-scale="1" className="wrap flex min-h-[100dvh] flex-col justify-center pt-(--header-h)">
-      <h1 className="type-hero">Expanding minds</h1>
-    </section>
+    <>
+      <HeroRings />
+      <Statement />
+      <GrowingCard items={CAMPUS} />
+    </>
   );
 }
