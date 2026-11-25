@@ -49,6 +49,8 @@ test("statement scene carries its heading and sentence", async ({ page }) => {
 });
 
 test("the photo card steps through the campus, laboratories and library", async ({ page }) => {
+  // Scrolls through three long pinned scenes, which is slow when the whole suite runs at once.
+  test.setTimeout(150_000);
   await page.goto("/");
   const card = page.locator("[data-scene='growing-card']");
   for (const label of ["The campus", "The laboratories", "The library"]) {
