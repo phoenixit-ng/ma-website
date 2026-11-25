@@ -8,6 +8,7 @@ const SCRIPT = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=exp
 type TurnstileApi = {
   render: (node: HTMLElement, options: { sitekey: string; callback: (token: string) => void; "expired-callback": () => void }) => string;
   remove: (id: string) => void;
+  reset: (id: string) => void;
 };
 
 let loading: Promise<TurnstileApi> | undefined;
@@ -28,8 +29,9 @@ function loadTurnstile(): Promise<TurnstileApi> {
  * Cloudflare's "are you human" check. It renders only when NEXT_PUBLIC_TURNSTILE_SITE_KEY is set;
  * the server enforces it only when TURNSTILE_SECRET is set, so the two are switched on together.
  */
-export function Turnstile({ onToken }: { onToken: (token: string) => void }) {
+export function Turnstile({ onToken, renew = 0 }: { onToken: (token: string) => void; renew?: number }) {
   const ref = useRef<HTMLDivElement>(null);
+  const widgetId = useRef<string | undefined>(undefined);
   const latest = useRef(onToken);
   latest.current = onToken;
 
@@ -41,7 +43,7 @@ export function Turnstile({ onToken }: { onToken: (token: string) => void }) {
     loadTurnstile()
       .then((api) => {
         if (cancelled) return;
-        widget = api.render(node, {
+        widget = widgetId.current = api.render(node, {
           sitekey: SITE_KEY,
           callback: (token) => latest.current(token),
           "expired-callback": () => latest.current(""),
@@ -53,6 +55,13 @@ export function Turnstile({ onToken }: { onToken: (token: string) => void }) {
       if (widget) (window as unknown as { turnstile?: TurnstileApi }).turnstile?.remove(widget);
     };
   }, []);
+
+  // A token works once. After a failed attempt, ask for a fresh one.
+  useEffect(() => {
+    if (!renew || !widgetId.current) return;
+    latest.current("");
+    (window as unknown as { turnstile?: TurnstileApi }).turnstile?.reset(widgetId.current);
+  }, [renew]);
 
   if (!SITE_KEY) return null;
   return <div ref={ref} className="sm:col-span-2" />;

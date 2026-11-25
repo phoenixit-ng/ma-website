@@ -9,6 +9,8 @@ const nextConfig: NextConfig = {
   images: { unoptimized: true },
   // The proxy drops trailing slashes itself, so an old WordPress address moves in one hop.
   skipTrailingSlashRedirect: true,
+  // News and events are read from these folders when a page is refreshed on the server.
+  outputFileTracingIncludes: { "/**": ["./src/content/news/**", "./src/content/events/**"] },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders(process.env.NODE_ENV !== "production") }];
   },

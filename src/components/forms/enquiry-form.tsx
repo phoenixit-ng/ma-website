@@ -6,11 +6,11 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { CheckCircleIcon, WarningCircleIcon } from "@phosphor-icons/react";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
-import { ENQUIRY_CATEGORIES, enquirySchema, type EnquiryData, type EnquiryInput } from "@/lib/forms/schemas";
+import { HONEYPOT_FIELD, ENQUIRY_CATEGORIES, enquirySchema, type EnquiryData, type EnquiryInput } from "@/lib/forms/schemas";
 import { useSubmit } from "./use-submit";
 import { Turnstile } from "./turnstile";
 
-const EMPTY = { name: "", phone: "", email: "", category: "", message: "", company: "" } as unknown as EnquiryInput;
+const EMPTY = { name: "", phone: "", email: "", category: "", message: "", [HONEYPOT_FIELD]: "" } as unknown as EnquiryInput;
 
 export function EnquiryForm() {
   const uid = useId();
@@ -23,7 +23,7 @@ export function EnquiryForm() {
     formState: { errors },
   } = useForm<EnquiryInput, unknown, EnquiryData>({ resolver: zodResolver(enquirySchema), defaultValues: EMPTY });
 
-  const { state, submit, reset: resetState } = useSubmit<EnquiryData>("/api/enquiry", (fieldErrors) => {
+  const { state, submit, failures, reset: resetState } = useSubmit<EnquiryData>("/api/enquiry", (fieldErrors) => {
     for (const [field, message] of Object.entries(fieldErrors)) setError(field as keyof EnquiryInput, { message });
   });
   const sending = state.status === "sending";
@@ -79,11 +79,11 @@ export function EnquiryForm() {
       </Field>
 
       <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
-        <label htmlFor={`${uid}-company`}>Company</label>
-        <input id={`${uid}-company`} type="text" tabIndex={-1} autoComplete="off" {...register("company")} />
+        <label htmlFor={`${uid}-trap`}>Leave this field empty</label>
+        <input id={`${uid}-trap`} type="text" tabIndex={-1} autoComplete="off" {...register(HONEYPOT_FIELD)} />
       </div>
 
-      <Turnstile onToken={(value) => (token.current = value)} />
+      <Turnstile renew={failures} onToken={(value) => (token.current = value)} />
 
       <div className="flex flex-col gap-3 sm:col-span-2">
         <Button type="submit" variant="brand" size="lg" disabled={sending} className="w-full sm:w-auto sm:self-start">

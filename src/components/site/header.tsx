@@ -92,9 +92,20 @@ export function Header() {
               Apply now
             </Button>
 
+            {/* Without JavaScript the menu dialog cannot open, so offer a plain link to the footer navigation. */}
+            <noscript>
+              <a
+                href="#footer-nav"
+                className="grid h-11 place-items-center rounded-full border border-glass-border bg-white px-4 text-sm font-semibold text-ink min-[1400px]:hidden"
+              >
+                Menu
+              </a>
+            </noscript>
+
             <Dialog.Root open={open} onOpenChange={setOpen}>
               <Dialog.Trigger
                 aria-label="Open menu"
+                data-needs-js
                 className="grid size-11 place-items-center rounded-full border border-glass-border bg-glass text-ink backdrop-blur-xl transition-transform duration-150 active:scale-[0.95] min-[1400px]:hidden"
               >
                 <ListIcon aria-hidden size={22} weight="bold" />

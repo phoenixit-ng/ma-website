@@ -1,12 +1,12 @@
 // The only entry point pages use for content. Today these read local files. When the portal API
 // exists, the async loaders below call it instead and no page changes.
-import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { FilterXSS } from "xss";
 import { pages } from "@/content/pages";
 import { admissions, about, alsoOnCampus, facilities, faq, parentNotes, schoolDay, schoolLife } from "@/content/school";
 import { site } from "@/content/site";
 import { stages } from "@/content/stages";
+import { loadItems } from "./load";
 import { selectAnnouncements, selectUpcoming, sortNewestFirst } from "./publish";
 import type { CalendarEntry, EventItem, Facility, Faq, NewsCategory, NewsItem, PageMeta, Site, Stage } from "./types";
 
@@ -51,16 +51,7 @@ const bodyFilter = new FilterXSS({
 
 export const sanitiseBody = (html: string): string => bodyFilter.process(html);
 
-async function readItems<T>(folder: "news" | "events"): Promise<T[]> {
-  const dir = path.join(process.cwd(), "src", "content", folder);
-  let files: string[];
-  try {
-    files = (await readdir(dir)).filter((file) => file.endsWith(".json"));
-  } catch {
-    return [];
-  }
-  return Promise.all(files.map(async (file) => JSON.parse(await readFile(path.join(dir, file), "utf8")) as T));
-}
+const readItems = <T>(folder: "news" | "events") => loadItems<T>(path.join(process.cwd(), "src", "content", folder));
 
 async function allNews(): Promise<NewsItem[]> {
   const items = await readItems<NewsItem>("news");

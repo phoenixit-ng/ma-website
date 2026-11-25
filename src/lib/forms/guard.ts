@@ -1,3 +1,5 @@
+import { HONEYPOT_FIELD } from "./schemas";
+
 export type GuardVerdict = "ok" | "bot" | "limited" | "challenge-failed";
 
 type GuardOptions = {
@@ -34,7 +36,8 @@ export function createGuard({ limit, windowMs, turnstileSecret, verifyTurnstile,
   const hits = new Map<string, number[]>();
 
   return async function guard(request: Request, body: Record<string, unknown>): Promise<GuardVerdict> {
-    if (typeof body.company === "string" && body.company.trim() !== "") return "bot";
+    const trap = body[HONEYPOT_FIELD];
+    if (typeof trap === "string" && trap.trim() !== "") return "bot";
 
     const ip = clientIp(request);
     const cutoff = now() - windowMs;

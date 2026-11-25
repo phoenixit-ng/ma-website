@@ -1,6 +1,7 @@
 // Stops a production build when a published page still holds a [bracketed placeholder].
 //
 //   node scripts/check-placeholders.mjs                  scans src/content (the build runs this)
+//   node scripts/check-placeholders.mjs --dir some/folder scans that folder instead
 //   node scripts/check-placeholders.mjs --fixture f.json  checks a list of { path, published, text[] }
 //
 // Content for pages that are not published yet lives in src/content/unpublished/ and is skipped.
@@ -23,7 +24,7 @@ if (fixtureAt > -1) {
 } else {
   // In source files an opening bracket followed by a letter, with no quotes before the closing
   // bracket, is a placeholder such as [Founded year]. Arrays of strings start with a quote.
-  const placeholder = /\[[A-Za-z][^\]"'`\n]*\]/g;
+  const placeholder = /\[[A-Za-z][^\]"`\n]*\]/g;
   const walk = (dir) => {
     for (const name of readdirSync(dir)) {
       const full = path.join(dir, name);
@@ -41,7 +42,8 @@ if (fixtureAt > -1) {
       }
     }
   };
-  walk(path.join(root, "src", "content"));
+  const dirAt = process.argv.indexOf("--dir");
+  walk(dirAt > -1 ? process.argv[dirAt + 1] : path.join(root, "src", "content"));
 }
 
 if (problems.length) {

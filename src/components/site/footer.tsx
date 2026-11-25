@@ -40,7 +40,7 @@ export function Footer() {
           </a>
         </div>
 
-        <nav aria-label="Footer" className="grid grid-cols-2 gap-10 sm:grid-cols-3">
+        <nav id="footer-nav" aria-label="Footer" className="grid grid-cols-2 gap-10 sm:grid-cols-3">
           {footerNav.map((group) => (
             <div key={group.title}>
               <h2 className="text-[0.9375rem] font-bold text-ink">{group.title}</h2>

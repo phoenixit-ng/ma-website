@@ -19,7 +19,13 @@ const optionalEmail = z
   .refine((value) => value === "" || z.email().safeParse(value).success, "Enter an email address like name@example.com");
 const message = (limit = 5000) => z.string().trim().max(limit, `Use ${limit.toLocaleString("en-GB")} characters or fewer`);
 
-/** Left empty by people; filled in by scripts. A value here means the request is dropped quietly. */
+/**
+ * The honeypot: left empty by people, filled in by scripts. A value here means the request is dropped
+ * quietly. The name is deliberately meaningless, because browsers autofill fields called "company",
+ * "website" and the like, which would silently discard a real parent's form.
+ */
+export const HONEYPOT_FIELD = "mx_trap";
+
 const honeypot = z.string().max(200).optional().default("");
 
 export const visitSchema = z.object({
@@ -28,7 +34,7 @@ export const visitSchema = z.object({
   email: optionalEmail,
   sections: z.array(z.enum(SCHOOL_SECTIONS)).max(SCHOOL_SECTIONS.length),
   message: message(),
-  company: honeypot,
+  [HONEYPOT_FIELD]: honeypot,
 });
 
 export type VisitInput = z.input<typeof visitSchema>;
@@ -43,7 +49,7 @@ export const enquirySchema = z
     email: optionalEmail,
     category: z.enum(ENQUIRY_CATEGORIES, "Choose what your enquiry is about"),
     message: z.string().trim().min(10, "Write your message").max(5000, "Use 5,000 characters or fewer"),
-    company: honeypot,
+    [HONEYPOT_FIELD]: honeypot,
   })
   .superRefine((value, context) => {
     const hasPhone = value.phone !== "" && PHONE.test(value.phone);
@@ -96,7 +102,7 @@ export const applicationSchema = z.object({
   previousSchool: z.string().trim().max(160, "Use 160 characters or fewer"),
   notes: message(2000),
   consent: z.literal(true, "Tick the box to confirm the details are correct"),
-  company: honeypot,
+  [HONEYPOT_FIELD]: honeypot,
 });
 
 export type ApplicationInput = z.input<typeof applicationSchema>;

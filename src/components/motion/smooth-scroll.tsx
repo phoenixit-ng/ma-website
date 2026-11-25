@@ -37,9 +37,27 @@ export function SmoothScroll() {
     };
   }, [tier]);
 
-  // A new page starts at the top. The smooth-scroll engine remembers its own position, so it has to
-  // be told; otherwise it carries the old page's scroll offset into the new one.
+  // A page reached by a link starts at the top. The smooth-scroll engine remembers its own position,
+  // so it has to be told. Back, forward and the first load are left alone: there the browser restores
+  // the visitor's place, and the engine picks that position up from the scroll event.
+  const firstLoad = useRef(true);
+  const history = useRef(false);
   useEffect(() => {
+    const onPop = () => {
+      history.current = true;
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
+  useEffect(() => {
+    if (firstLoad.current) {
+      firstLoad.current = false;
+      return;
+    }
+    if (history.current) {
+      history.current = false;
+      return;
+    }
     if (window.location.hash) return;
     engine.current?.scrollTo(0, { immediate: true, force: true });
     window.scrollTo(0, 0);

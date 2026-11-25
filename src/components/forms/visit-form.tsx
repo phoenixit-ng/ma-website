@@ -7,11 +7,11 @@ import { CheckCircleIcon, WarningCircleIcon } from "@phosphor-icons/react";
 import { Button } from "@/components/ui/button";
 import { Chip } from "@/components/ui/chip";
 import { Field } from "@/components/ui/field";
-import { SCHOOL_SECTIONS, visitSchema, type VisitData, type VisitInput } from "@/lib/forms/schemas";
+import { HONEYPOT_FIELD, SCHOOL_SECTIONS, visitSchema, type VisitData, type VisitInput } from "@/lib/forms/schemas";
 import { useSubmit } from "./use-submit";
 import { Turnstile } from "./turnstile";
 
-const EMPTY: VisitInput = { name: "", phone: "", email: "", sections: [], message: "", company: "" };
+const EMPTY: VisitInput = { name: "", phone: "", email: "", sections: [], message: "", [HONEYPOT_FIELD]: "" };
 
 export function VisitForm() {
   const uid = useId();
@@ -26,7 +26,7 @@ export function VisitForm() {
     formState: { errors },
   } = useForm<VisitInput, unknown, VisitData>({ resolver: zodResolver(visitSchema), defaultValues: EMPTY });
 
-  const { state, submit, reset: resetState } = useSubmit<VisitData>("/api/visit", (fieldErrors) => {
+  const { state, submit, failures, reset: resetState } = useSubmit<VisitData>("/api/visit", (fieldErrors) => {
     for (const [field, message] of Object.entries(fieldErrors)) setError(field as keyof VisitInput, { message });
   });
 
@@ -98,11 +98,11 @@ export function VisitForm() {
 
       {/* Honeypot: hidden from people and from assistive technology. */}
       <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
-        <label htmlFor={`${uid}-company`}>Company</label>
-        <input id={`${uid}-company`} type="text" tabIndex={-1} autoComplete="off" {...register("company")} />
+        <label htmlFor={`${uid}-trap`}>Leave this field empty</label>
+        <input id={`${uid}-trap`} type="text" tabIndex={-1} autoComplete="off" {...register(HONEYPOT_FIELD)} />
       </div>
 
-      <Turnstile onToken={(value) => (token.current = value)} />
+      <Turnstile renew={failures} onToken={(value) => (token.current = value)} />
 
       <div className="flex flex-col gap-3 sm:col-span-2">
         <Button type="submit" variant="brand" size="lg" disabled={sending} className="w-full sm:w-auto sm:self-start">

@@ -23,3 +23,14 @@ for (const path of PUBLISHED) {
     expect(hidden).toBe(0);
   });
 }
+
+test("a phone without JavaScript still has a way to the site's pages from the header", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  const menu = page.locator("header").getByRole("link", { name: "Menu" });
+  await expect(menu).toBeVisible();
+  await expect(menu).toHaveAttribute("href", "#footer-nav");
+  await expect(page.locator("#footer-nav").getByRole("link", { name: "Admissions" })).toBeAttached();
+  // The script-driven menu button cannot work here, so it must not be offered.
+  await expect(page.getByRole("button", { name: "Open menu" })).toBeHidden();
+});

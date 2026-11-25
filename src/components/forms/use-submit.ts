@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useState } from "react";
+import { FALLBACK, failureMessage, type ServerReply } from "./failure-message";
 
 export type SubmitState =
   | { status: "idle" }
@@ -8,16 +9,14 @@ export type SubmitState =
   | { status: "sent"; reference?: string }
   | { status: "failed"; message: string };
 
-type ServerReply = { ok: boolean; reference?: string; message?: string; errors?: Record<string, string> };
-
-const FALLBACK = "We could not send this just now. Please try again, or call the school office on 0802 271 4004.";
-
 /**
  * Posts a form to one of the site's route handlers and tracks the result. Field errors from the
  * server are handed back so the form can show them beside the fields; the visitor's input is kept.
  */
 export function useSubmit<T>(endpoint: string, onFieldErrors?: (errors: Record<string, string>) => void) {
   const [state, setState] = useState<SubmitState>({ status: "idle" });
+  // Counts failed attempts, so a one-use security token can be renewed before the retry.
+  const [failures, setFailures] = useState(0);
 
   const submit = useCallback(
     async (data: T & { turnstileToken?: string }) => {
@@ -34,14 +33,10 @@ export function useSubmit<T>(endpoint: string, onFieldErrors?: (errors: Record<s
           return true;
         }
         if (response.status === 400 && reply.errors) onFieldErrors?.(reply.errors);
-        const message =
-          response.status === 429
-            ? "You have sent several requests in a short time. Please wait a few minutes and try again."
-            : response.status === 400
-              ? "Please check the highlighted fields."
-              : (reply.message ?? FALLBACK);
-        setState({ status: "failed", message });
+        setFailures((count) => count + 1);
+        setState({ status: "failed", message: failureMessage(response.status, reply) });
       } catch {
+        setFailures((count) => count + 1);
         setState({ status: "failed", message: FALLBACK });
       }
       return false;
@@ -49,5 +44,5 @@ export function useSubmit<T>(endpoint: string, onFieldErrors?: (errors: Record<s
     [endpoint, onFieldErrors],
   );
 
-  return { state, submit, reset: () => setState({ status: "idle" }) };
+  return { state, submit, failures, reset: () => setState({ status: "idle" }) };
 }

@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
 import { cn } from "@/lib/cn";
 import { formatDate } from "@/lib/dates";
-import { applicationSchema, ENTRY_CLASSES, type ApplicationData, type ApplicationInput } from "@/lib/forms/schemas";
+import { HONEYPOT_FIELD, applicationSchema, ENTRY_CLASSES, type ApplicationData, type ApplicationInput } from "@/lib/forms/schemas";
 import { useSubmit } from "./use-submit";
 import { Turnstile } from "./turnstile";
 
@@ -26,7 +26,7 @@ const EMPTY = {
   previousSchool: "",
   notes: "",
   consent: false,
-  company: "",
+  [HONEYPOT_FIELD]: "",
 } as unknown as ApplicationInput;
 
 const STEPS: { title: string; fields: FieldPath<ApplicationInput>[] }[] = [
@@ -56,7 +56,7 @@ export function ApplicationForm() {
     mode: "onTouched",
   });
 
-  const { state, submit, reset: resetState } = useSubmit<ApplicationData>("/api/application", (fieldErrors) => {
+  const { state, submit, failures, reset: resetState } = useSubmit<ApplicationData>("/api/application", (fieldErrors) => {
     const fields = Object.keys(fieldErrors) as FieldPath<ApplicationInput>[];
     for (const field of fields) setError(field, { message: fieldErrors[field] });
     const first = STEPS.findIndex((entry) => entry.fields.some((field) => fields.includes(field)));
@@ -246,13 +246,13 @@ export function ApplicationForm() {
       </div>
 
       <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
-        <label htmlFor={`${uid}-company`}>Company</label>
-        <input id={`${uid}-company`} type="text" tabIndex={-1} autoComplete="off" {...register("company")} />
+        <label htmlFor={`${uid}-trap`}>Leave this field empty</label>
+        <input id={`${uid}-trap`} type="text" tabIndex={-1} autoComplete="off" {...register(HONEYPOT_FIELD)} />
       </div>
 
       {last ? (
         <div className="mt-6">
-          <Turnstile onToken={(value) => (token.current = value)} />
+          <Turnstile renew={failures} onToken={(value) => (token.current = value)} />
         </div>
       ) : null}
 

@@ -154,6 +154,11 @@ h1, h2, h3 {
   }
 }
 
+/* Controls that only work with JavaScript are not offered without it. */
+html:not(.js) [data-needs-js] {
+  display: none;
+}
+
 /* Hero entrance. Transform-only on the headline so it is painted from the first frame. */
 .hero-mark {
   font-weight: 800;

@@ -4,7 +4,7 @@ import { createSubmitters } from "@/lib/forms/adapter";
 import { createGuard } from "@/lib/forms/guard";
 import { createFormHandler } from "@/lib/forms/handler";
 import { MailNotConfiguredError } from "@/lib/forms/mail";
-import { visitSchema } from "@/lib/forms/schemas";
+import { HONEYPOT_FIELD, visitSchema } from "@/lib/forms/schemas";
 import { createWebhookVerifier, signWebhook } from "@/lib/revalidate";
 
 const visit = { name: "Amina Bello", phone: "0802 271 4004", email: "amina@example.com", sections: ["Primary"], message: "", company: "" };
@@ -64,7 +64,7 @@ describe("form handler", () => {
 
   it("answers a filled honeypot as if it worked, without sending", async () => {
     const { handler, sendMail } = setup();
-    const response = await handler(post({ ...visit, company: "Acme SEO Ltd" }));
+    const response = await handler(post({ ...visit, [HONEYPOT_FIELD]: "Acme SEO Ltd" }));
     expect(response.status).toBe(200);
     expect((await response.json()).ok).toBe(true);
     expect(sendMail).not.toHaveBeenCalled();
