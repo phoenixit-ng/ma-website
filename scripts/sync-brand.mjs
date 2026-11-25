@@ -54,6 +54,11 @@ for (const name of ["rings-gold", "rings-blue", "star-gold", "iso-lattice-blue"]
   copy(from(`06-Graphic-Elements/svg/${name}.svg`), to(`public/devices/${name}.svg`));
 }
 
+// Social share images made by the kit, one per site section.
+for (const name of ["default", "home", "about", "academics", "admissions", "contact", "facilities", "gallery", "news"]) {
+  copy(from(`05-Digital-Assets/open-graph/og-${name}-1200x630.jpg`), to(`public/og/${name}.jpg`));
+}
+
 for (const name of ["favicon.ico", "icon.svg", "apple-icon.png"]) {
   copy(from(`04-Favicons-and-App-Icons/nextjs-app-router/${name}`), to(`src/app/${name}`));
 }

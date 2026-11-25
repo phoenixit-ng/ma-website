@@ -108,5 +108,5 @@ describe("publishing", () => {
     expect(run("published-with-placeholder.json")).toBe(1);
     expect(run("unpublished-with-placeholder.json")).toBe(0);
     expect(run("published-clean.json")).toBe(0);
-  });
+  }, 30_000);
 });

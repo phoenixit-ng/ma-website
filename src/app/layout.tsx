@@ -2,7 +2,10 @@ import type { Metadata, Viewport } from "next";
 import { Outfit } from "next/font/google";
 import { Footer } from "@/components/site/footer";
 import { Header } from "@/components/site/header";
+import { JsonLd } from "@/components/site/json-ld";
 import { SkipLink } from "@/components/site/skip-link";
+import { schoolLd, websiteLd } from "@/lib/seo/jsonld";
+import { SITE_TITLE, SITE_URL } from "@/lib/seo/metadata";
 import "@/styles/globals.css";
 
 const outfit = Outfit({
@@ -13,8 +16,11 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
-  title: "Manna Academy, Kaduna",
+  metadataBase: new URL(SITE_URL),
+  title: { default: SITE_TITLE, template: `%s | ${SITE_TITLE}` },
   description: "A Nigerian-British curriculum school in Sabo GRA, Kaduna.",
+  applicationName: SITE_TITLE,
+  formatDetection: { telephone: false },
 };
 
 export const viewport: Viewport = { themeColor: "#004396", colorScheme: "light" };
@@ -32,6 +38,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
         </main>
         <Footer />
+        <JsonLd data={[schoolLd(), websiteLd()]} />
       </body>
     </html>
   );
