@@ -1,7 +1,7 @@
 export default function HomePage() {
   return (
-    <main id="main" className="wrap py-24">
+    <section className="wrap flex min-h-[100dvh] flex-col justify-center pt-(--header-h)">
       <h1 className="type-hero">Expanding minds</h1>
-    </main>
+    </section>
   );
 }

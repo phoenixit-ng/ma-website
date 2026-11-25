@@ -1,5 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Outfit } from "next/font/google";
+import { Footer } from "@/components/site/footer";
+import { Header } from "@/components/site/header";
+import { SkipLink } from "@/components/site/skip-link";
 import "@/styles/globals.css";
 
 const outfit = Outfit({
@@ -22,7 +25,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <link rel="preload" href="/fonts/source-sans-3-var.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
       </head>
-      <body>{children}</body>
+      <body>
+        <SkipLink />
+        <Header />
+        <main id="main" tabIndex={-1} className="relative z-(--z-content) outline-none">
+          {children}
+        </main>
+        <Footer />
+      </body>
     </html>
   );
 }
