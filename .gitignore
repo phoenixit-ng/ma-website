@@ -1,0 +1,16 @@
+node_modules/
+.next/
+out/
+.env
+.env.*
+!.env.example
+.vercel/
+test-results/
+playwright-report/
+next-env.d.ts
+*.tsbuildinfo
+.superpowers/
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc

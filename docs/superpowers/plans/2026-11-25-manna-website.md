@@ -226,3 +226,20 @@ shapePoints(shape, count): Float32Array   // xyz triples in [-1, 1]
 - [ ] Step 2: Run, fix failures in the owning components, pass.
 - [ ] Step 3: `README.md`: run, test, sync, content editing, environment variables. `docs/launch-checklist.md`: Vercel project on the school's account, environment variables, DNS records to change (apex and `www` only), Search Console and Bing verification, sitemap submission, spam URL removals, Google Business Profile check, results page decision still open.
 - [ ] Step 4: Commit "Add no-JS, reduced-motion, responsive and accessibility checks".
+
+---
+
+## Amendments from the master blueprint (25 November 2026)
+
+These override the task text above where they differ. See the spec's "Alignment with the master implementation blueprint" section.
+
+- **Global.** Branch is `feature/website-build`. Lighthouse mobile targets: performance >= 90, SEO >= 95, accessibility >= 95. Forms use `react-hook-form` with `@hookform/resolvers` and Zod.
+- **Task 2.** Header carries Apply now, Contact, Parent Portal (`https://portal.mannaacademy.sch.ng`) and Check results. Nav labels: About, Academics, School life, Admissions, News, Parents, Contact.
+- **Task 3.** `NewsItem` gains `id: string`, `category: 'news'|'blog'|'announcement'`, `seoTitle?`, `seoDescription?`, `imageAlt?`; announcements gain `expires?: string` and are dropped once expired. Add `getAnnouncements()`, `getCalendar()`, `getSchoolLife()`. Pages list gains `/school-life`, `/parents`, `/academics/calendar`. `PageMeta` gains `index: boolean` (false for `/results`).
+- **Task 4.** Sitemap and robots exclude pages with `index: false`; those pages emit `robots: noindex`. Security headers set in `next.config.ts` with a unit test on the header list.
+- **Task 6.** No full-screen preloader. The crest draws in inside the hero without covering painted content. Drop the two preloader assertions; add: the `h1` is visible within 1 s of `domcontentloaded` with JavaScript disabled.
+- **Task 8.** Add `/academics/calendar`.
+- **Task 9.** Add `/school-life` and `/parents`. The application form has no file inputs.
+- **Task 10.** `/news` filters by category through links (`/news?category=blog` rendered statically as `/news/category/[category]`).
+- **Task 11.** Route handlers call `submitEnquiry(data)`, `submitVisit(data)`, `submitApplication(data)` in `src/lib/forms/adapter.ts`, each returning `{ ok: true; reference: string } | { ok: false; reason: 'unavailable' }`. Add `src/app/api/revalidate/route.ts`: verifies `x-manna-signature` (HMAC-SHA256 of `timestamp.eventId.rawBody` with `REVALIDATION_SECRET`), rejects timestamps older than 5 minutes and repeated event IDs, then calls `revalidateTag` for each tag in the payload. Tests: valid signature 200; bad signature 401; stale timestamp 401; replayed event ID 409; missing secret 503.
+- **Task 13.** Add `.github/workflows/ci.yml` (lint, type check, unit, build, e2e on pull requests).

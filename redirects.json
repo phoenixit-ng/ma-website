@@ -1,0 +1,70 @@
+[
+  {
+    "from": "/home",
+    "to": "/"
+  },
+  {
+    "from": "/admission",
+    "to": "/admissions"
+  },
+  {
+    "from": "/apply-now",
+    "to": "/admissions#apply"
+  },
+  {
+    "from": "/portal",
+    "to": "https://portal.mannaacademy.sch.ng"
+  },
+  {
+    "from": "/about-us",
+    "to": "/about"
+  },
+  {
+    "from": "/contact-us",
+    "to": "/contact"
+  },
+  {
+    "from": "/rules-and-regulations",
+    "to": "/parents"
+  },
+  {
+    "from": "/curriculum",
+    "to": "/academics"
+  },
+  {
+    "from": "/school-menu",
+    "to": "/school-life"
+  },
+  {
+    "from": "/results",
+    "to": "/parents#results"
+  },
+  {
+    "from": "/profiles",
+    "to": "/parents#results"
+  },
+  {
+    "from": "/edit-profiles",
+    "to": "/parents#results"
+  },
+  {
+    "from": "/dashboard",
+    "to": "/parents#results"
+  },
+  {
+    "from": "/popup",
+    "to": "/"
+  },
+  {
+    "from": "/news-and-events",
+    "to": "/news"
+  },
+  {
+    "from": "/feed",
+    "to": "/news"
+  },
+  {
+    "from": "/blog",
+    "to": "/news"
+  }
+]
