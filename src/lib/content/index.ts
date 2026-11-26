@@ -6,6 +6,7 @@ import { pages } from "@/content/pages";
 import { admissions, about, alsoOnCampus, facilities, faq, parentNotes, schoolDay, schoolLife } from "@/content/school";
 import { site } from "@/content/site";
 import { stages } from "@/content/stages";
+import { portalConfigFromEnv, portalRequest } from "@/lib/portal/client";
 import { loadItems } from "./load";
 import { selectAnnouncements, selectUpcoming, sortNewestFirst } from "./publish";
 import type { CalendarEntry, EventItem, Facility, Faq, NewsCategory, NewsItem, PageMeta, Site, Stage } from "./types";
@@ -51,7 +52,29 @@ const bodyFilter = new FilterXSS({
 
 export const sanitiseBody = (html: string): string => bodyFilter.process(html);
 
-const readItems = <T>(folder: "news" | "events") => loadItems<T>(path.join(process.cwd(), "src", "content", folder));
+const PORTAL_PAGE_SIZE = 50;
+const PORTAL_MAX_PAGES = 20;
+
+/**
+ * News and events come from the portal's Front CMS when PORTAL_API_URL and PORTAL_API_SECRET are
+ * set, and from src/content otherwise. A portal failure throws on purpose: during a background
+ * refresh Next.js then keeps serving the last good page, and a build fails loudly instead of
+ * publishing empty news. Cached for ten minutes and refreshed sooner by the portal's webhook.
+ */
+async function readItems<T>(folder: "news" | "events"): Promise<T[]> {
+  const portal = portalConfigFromEnv();
+  if (!portal) return loadItems<T>(path.join(process.cwd(), "src", "content", folder));
+
+  const items: T[] = [];
+  for (let page = 1; page <= PORTAL_MAX_PAGES; page++) {
+    const reply = await portalRequest<T[]>(portal, "GET", `/api/v1/public/${folder}?page=${page}&limit=${PORTAL_PAGE_SIZE}`, {
+      next: { tags: [folder], revalidate: 600 },
+    });
+    items.push(...reply.data);
+    if (!reply.meta?.hasMore) break;
+  }
+  return items;
+}
 
 async function allNews(): Promise<NewsItem[]> {
   const items = await readItems<NewsItem>("news");
