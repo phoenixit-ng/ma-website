@@ -63,9 +63,13 @@ export const enquirySchema = z
 export type EnquiryInput = z.input<typeof enquirySchema>;
 export type EnquiryData = z.output<typeof enquirySchema>;
 
+// Each name maps to a portal class in ma-portal application/config/website_api.php (confirmed 26 November 2026).
 export const ENTRY_CLASSES = [
+  "Crèche",
   "Prep-class",
-  "Nursery",
+  "Pre-nursery",
+  "Nursery 1",
+  "Nursery 2",
   "Basic 1",
   "Basic 2",
   "Basic 3",
