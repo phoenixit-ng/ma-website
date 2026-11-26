@@ -1,5 +1,5 @@
-import { revalidatePath } from "next/cache";
-import { createWebhookVerifier, TAG_PATHS, WEBHOOK_EVENTS } from "@/lib/revalidate";
+import { revalidatePath, revalidateTag } from "next/cache";
+import { createWebhookVerifier, pathsForEvent, TAG_PATHS, WEBHOOK_EVENTS } from "@/lib/revalidate";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -22,7 +22,7 @@ export async function POST(request: Request) {
   if (verdict === "unauthorised") return reply(401, { ok: false });
   if (verdict === "replay") return reply(409, { ok: false });
 
-  let payload: { type?: unknown; tags?: unknown };
+  let payload: { type?: unknown; tags?: unknown; slug?: unknown };
   try {
     payload = JSON.parse(rawBody);
   } catch {
@@ -32,8 +32,10 @@ export async function POST(request: Request) {
     return reply(400, { ok: false });
   }
 
-  const paths = new Set<string>();
-  for (const tag of payload.tags) for (const path of TAG_PATHS[String(tag)] ?? []) paths.add(path);
+  const tags = payload.tags.map(String).filter((tag) => tag in TAG_PATHS);
+  // The portal reads are cached under the tag names, so expire those first, then the pages.
+  for (const tag of tags) revalidateTag(tag, { expire: 0 });
+  const paths = pathsForEvent(tags, typeof payload.slug === "string" ? payload.slug : undefined);
   for (const path of paths) revalidatePath(path);
-  return reply(200, { ok: true, refreshed: paths.size });
+  return reply(200, { ok: true, refreshed: paths.length });
 }

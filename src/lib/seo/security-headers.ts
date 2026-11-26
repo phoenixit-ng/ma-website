@@ -2,13 +2,16 @@
 
 const TURNSTILE = "https://challenges.cloudflare.com";
 
-/** Response headers for every route. Next.js needs inline scripts and styles; eval is for dev only. */
-export function securityHeaders(dev: boolean): { key: string; value: string }[] {
+/**
+ * Response headers for every route. Next.js needs inline scripts and styles; eval is for dev only.
+ * imageOrigins: extra origins allowed for images, such as the portal that serves news photos.
+ */
+export function securityHeaders(dev: boolean, imageOrigins: string[] = []): { key: string; value: string }[] {
   const csp = [
     "default-src 'self'",
     `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""} ${TURNSTILE}`,
     "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' data: blob:",
+    ["img-src 'self' data: blob:", ...imageOrigins].join(" "),
     "font-src 'self'",
     `connect-src 'self'${dev ? " ws:" : ""}`,
     `frame-src ${TURNSTILE}`,

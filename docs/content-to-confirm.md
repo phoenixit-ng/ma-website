@@ -25,7 +25,7 @@ The site launches with draft copy written from two sources: the school's letterh
 | Item | Letterhead (used on the site) | Old website |
 |---|---|---|
 | Address | Plot C2A Hakimi Road, off Kachia Road, Sabo GRA, Kaduna | Plot C2A, Hakimi Close, off Makera-Kujama Road, Sabo GRA, Kaduna |
-| Youngest class | Prep-class | Creche |
+| Youngest class | Prep-class | Creche. The school confirmed on 26 November 2026 that it takes Crèche applications, and the application form now offers Crèche, Prep-class, Pre-nursery, Nursery 1 and Nursery 2. Page copy that says "Prep-class, Nursery, Primary and Secondary" still needs the school's wording for Crèche. |
 | Email | info@mannaacademy.sch.ng | info@mannacademy.sch.ng (misspelt) |
 
 ## Needed from the school

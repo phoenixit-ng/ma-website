@@ -44,3 +44,17 @@ export const TAG_PATHS: Record<string, string[]> = {
   pages: ["/about", "/academics", "/school-life", "/facilities", "/admissions", "/parents", "/contact"],
   settings: ["/"],
 };
+
+/** Single pages for a tag, when the event names the item that changed. */
+const ITEM_PREFIX: Record<string, string> = { news: "/news/", announcements: "/news/", events: "/events/" };
+
+/** Every page to refresh for an event, each once. Unknown tags refresh nothing; an unsafe slug is ignored. */
+export function pathsForEvent(tags: string[], slug?: string): string[] {
+  const paths = new Set<string>();
+  const safeSlug = slug && /^[a-z0-9-]+$/.test(slug) ? slug : undefined;
+  for (const tag of tags) {
+    for (const path of TAG_PATHS[tag] ?? []) paths.add(path);
+    if (safeSlug && ITEM_PREFIX[tag]) paths.add(ITEM_PREFIX[tag] + safeSlug);
+  }
+  return [...paths];
+}
