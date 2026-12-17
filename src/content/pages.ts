@@ -122,7 +122,7 @@ export const pages: PageMeta[] = [
     path: "/results",
     title: "Check results",
     description: "Check your child's results.",
-    published: false,
+    published: true,
     index: false,
   },
 ];

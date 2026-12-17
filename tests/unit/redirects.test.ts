@@ -21,9 +21,14 @@ describe("redirect map", () => {
   });
 
   it("covers every page the old site published", () => {
-    const old = ["/home", "/admission", "/apply-now", "/portal", "/about-us", "/contact-us", "/rules-and-regulations", "/curriculum", "/school-menu", "/results", "/profiles", "/edit-profiles", "/dashboard", "/popup"];
+    const old = ["/home", "/admission", "/apply-now", "/portal", "/about-us", "/contact-us", "/rules-and-regulations", "/curriculum", "/school-menu", "/profiles", "/edit-profiles", "/dashboard", "/popup"];
     const sources = redirects.map((entry) => entry.from);
     for (const path of old) expect(sources, path).toContain(path);
+  });
+
+  it("lets the old results address reach the new results page, and sends the old result screens there", () => {
+    expect(resolveLegacy("/results")).toBeNull();
+    for (const path of ["/profiles", "/edit-profiles", "/dashboard"]) expect(resolveLegacy(path)).toEqual({ kind: "redirect", to: "/results" });
   });
 
   it("marks exactly the five spam posts as gone, and none of them redirects", () => {

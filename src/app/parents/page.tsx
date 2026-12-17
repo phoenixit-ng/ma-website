@@ -97,9 +97,13 @@ export default async function ParentsPage() {
           <h2 className="type-caps-sm text-ink">Checking results</h2>
           <div>
             <p className="max-w-[56ch] text-[1.125rem] leading-[1.65] text-ink-soft">
-              The way parents check results online is changing along with this website. Until the new results page opens,
-              please call the school office and we will tell you how to see your child's results for this term.
+              Once the school publishes a term's results, you can see them and download the report card on the results
+              page. You need your child's registration number and date of birth. If the page cannot find a result, please
+              call the school office.
             </p>
+            <Button href="/results" variant="brand" className="mt-6">
+              Check results
+            </Button>
             <ul className="mt-6 flex flex-wrap gap-x-8 gap-y-2">
               {site.phones.map((phone) => (
                 <li key={phone}>

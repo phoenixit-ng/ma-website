@@ -82,9 +82,9 @@ describe("publishing", () => {
     expect(hasPlaceholder("Basic 1 to 6")).toBe(false);
   });
 
-  it("keeps privacy and results unpublished and results out of the index", () => {
+  it("keeps privacy unpublished and the results page out of the index", () => {
     expect(isPublished("/privacy")).toBe(false);
-    expect(isPublished("/results")).toBe(false);
+    expect(isPublished("/results")).toBe(true);
     expect(isPublished("/admissions")).toBe(true);
     expect(isPublished("/no-such-page")).toBe(false);
     expect(getPages().find((page) => page.path === "/results")?.index).toBe(false);

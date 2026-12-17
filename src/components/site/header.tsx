@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
 import { telHref } from "@/lib/links";
 
-const RESULTS_HREF = "/parents#results";
+const RESULTS_HREF = "/results";
 
 function isCurrent(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);

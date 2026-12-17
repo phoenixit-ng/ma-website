@@ -36,20 +36,16 @@
     "to": "/school-life"
   },
   {
-    "from": "/results",
-    "to": "/parents#results"
-  },
-  {
     "from": "/profiles",
-    "to": "/parents#results"
+    "to": "/results"
   },
   {
     "from": "/edit-profiles",
-    "to": "/parents#results"
+    "to": "/results"
   },
   {
     "from": "/dashboard",
-    "to": "/parents#results"
+    "to": "/results"
   },
   {
     "from": "/popup",
