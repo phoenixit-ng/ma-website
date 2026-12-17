@@ -40,7 +40,8 @@ type Options = {
 
 export type PortalReply<T> = { data: T; meta?: Record<string, unknown> };
 
-export async function portalRequest<T>(config: PortalConfig, method: "GET" | "POST", path: string, options: Options = {}): Promise<PortalReply<T>> {
+/** The signed URL and fetch options for a portal call; shared by the JSON and binary helpers. */
+function buildPortalRequest(config: PortalConfig, method: "GET" | "POST", path: string, options: Options = {}) {
   const url = new URL(config.baseUrl + path);
   const pathWithQuery = url.pathname + url.search;
   const body = options.body === undefined ? "" : JSON.stringify(options.body);
@@ -64,10 +65,14 @@ export async function portalRequest<T>(config: PortalConfig, method: "GET" | "PO
   };
   if (options.next) init.next = options.next;
   else init.cache = "no-store";
+  return { url: url.toString(), init };
+}
 
+export async function portalRequest<T>(config: PortalConfig, method: "GET" | "POST", path: string, options: Options = {}): Promise<PortalReply<T>> {
+  const { url, init } = buildPortalRequest(config, method, path, options);
   let response: Response;
   try {
-    response = await (config.fetchImpl ?? fetch)(url.toString(), init);
+    response = await (config.fetchImpl ?? fetch)(url, init);
   } catch {
     throw new PortalError(0, "network");
   }
@@ -82,4 +87,23 @@ export async function portalRequest<T>(config: PortalConfig, method: "GET" | "PO
     throw new PortalError(response.status, payload.error?.code ?? "bad_response", payload.error?.fields);
   }
   return { data: payload.data, meta: payload.meta };
+}
+
+/**
+ * A signed POST whose successful reply is a file (the report card PDF). Error replies are still JSON.
+ * Never cached. Allows longer than JSON calls because the portal builds the PDF on demand.
+ */
+export async function portalRequestBinary(
+  config: PortalConfig,
+  path: string,
+  body: unknown,
+): Promise<{ status: number; contentType: string; body: ArrayBuffer }> {
+  const { url, init } = buildPortalRequest({ ...config, timeoutMs: config.timeoutMs ?? 15000 }, "POST", path, { body });
+  let response: Response;
+  try {
+    response = await (config.fetchImpl ?? fetch)(url, init);
+  } catch {
+    throw new PortalError(0, "network");
+  }
+  return { status: response.status, contentType: response.headers.get("content-type") ?? "", body: await response.arrayBuffer() };
 }
