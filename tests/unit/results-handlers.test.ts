@@ -85,7 +85,7 @@ describe("lookup", () => {
     expect(await response.json()).toEqual({
       ok: false,
       message:
-        "We could not find a published result for those details. Check the registration number and date of birth, or call the school office on 0802 271 4004.",
+        "We could not find a published result for those details. Check the registration number and date of birth, or call the school office on 0802 271 4004. If you have tried several times, wait 15 minutes before trying again.",
     });
   });
 

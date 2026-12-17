@@ -98,6 +98,33 @@ export function ResultsLookup() {
     }
   }
 
+  // Fetched rather than linked, so an expired search shows a message instead of saving an error page as a PDF.
+  async function download(examId: number) {
+    setBusy(true);
+    setMessage("");
+    try {
+      const response = await fetch(`/api/results/pdf?exam=${examId}`, { cache: "no-store" });
+      if (response.ok && response.headers.get("content-type")?.startsWith("application/pdf")) {
+        const url = URL.createObjectURL(await response.blob());
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "report-card.pdf";
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 10_000);
+        return;
+      }
+      const reply = await readReply<object>(response);
+      if (response.status === 401) startAgain(reply.message ?? "Your search has expired. Please search again.");
+      else setMessage(reply.message ?? FALLBACK);
+    } catch {
+      setMessage(FALLBACK);
+    } finally {
+      setBusy(false);
+    }
+  }
+
   const alert = message ? (
     <p role="alert" className="flex items-start gap-2 text-[0.9375rem] font-semibold text-error">
       <WarningCircleIcon aria-hidden size={20} weight="fill" className="mt-0.5 shrink-0" />
@@ -112,13 +139,9 @@ export function ResultsLookup() {
           <Button variant="ghost" size="sm" onClick={() => setOpened(null)}>
             Back to the list
           </Button>
-          <a
-            href={`/api/results/pdf?exam=${opened.examId}`}
-            download="report-card.pdf"
-            className="inline-flex h-10 items-center rounded-full bg-brand px-4 text-[0.9375rem] font-semibold text-white hover:bg-primary-hover"
-          >
-            Download the PDF
-          </a>
+          <Button variant="brand" size="sm" disabled={busy} onClick={() => download(opened.examId)}>
+            {busy ? "Preparing the PDF" : "Download the PDF"}
+          </Button>
         </div>
         {alert}
         <ReportCard card={opened.card} />

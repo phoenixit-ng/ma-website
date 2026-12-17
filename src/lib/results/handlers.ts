@@ -9,7 +9,7 @@ const TOKEN_SECONDS = 900;
 const MAX_BODY_BYTES = 2_000;
 
 const MESSAGES = {
-  notFound: `We could not find a published result for those details. Check the registration number and date of birth, or call the school office on ${OFFICE}.`,
+  notFound: `We could not find a published result for those details. Check the registration number and date of birth, or call the school office on ${OFFICE}. If you have tried several times, wait 15 minutes before trying again.`,
   unavailable: `Results cannot be checked online just now. Please try again later, or call the school office on ${OFFICE}.`,
   expired: "Your search has expired. Please search again.",
   limited: "Too many searches. Please wait a few minutes and try again.",

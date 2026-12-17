@@ -85,9 +85,27 @@ test("finds a result, opens the card and offers the PDF", async ({ page }) => {
   await page.getByRole("button", { name: "View result" }).click();
   await expect(page.getByRole("region", { name: "Subject scores" })).toContainText("Subject number 12");
   await expect(page.getByText("A steady term.")).toBeVisible();
-  await expect(page.getByRole("link", { name: "Download the PDF" })).toHaveAttribute("href", "/api/results/pdf?exam=12");
+  await page.route("**/api/results/pdf?exam=12", (route) =>
+    route.fulfill({ body: "%PDF-1.4", headers: { "Content-Type": "application/pdf" } }),
+  );
+  const download = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Download the PDF" }).click();
+  expect((await download).suggestedFilename()).toBe("report-card.pdf");
   await page.getByRole("button", { name: "Back to the list" }).click();
   await expect(page.getByRole("button", { name: "View result" })).toBeVisible();
+});
+
+test("an expired search sends the parent back to the form instead of saving a broken file", async ({ page }) => {
+  await mockPortal(page);
+  await page.route("**/api/results/pdf?exam=12", (route) =>
+    route.fulfill({ status: 401, json: { ok: false, message: "Your search has expired. Please search again." } }),
+  );
+  await page.goto("/results");
+  await search(page);
+  await page.getByRole("button", { name: "View result" }).click();
+  await page.getByRole("button", { name: "Download the PDF" }).click();
+  await expect(page.getByRole("main").getByRole("alert")).toContainText("Your search has expired");
+  await expect(page.getByLabel("Registration number")).toBeVisible();
 });
 
 test("shows the office number when nothing is found", async ({ page }) => {
