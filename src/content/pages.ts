@@ -53,7 +53,7 @@ export const pages: PageMeta[] = [
       "Robotics, trade skills, sport, music and the events that fill the year at Manna Academy, Kaduna.",
     published: true,
     index: true,
-    photos: ["courtside-seats", "workshop-tools", "fashion-studio", "business-classroom"],
+    photos: ["courtside-seats", "workshop-tools", "fashion-studio", "business-classroom", "graduation-caps"],
   },
   {
     path: "/facilities",

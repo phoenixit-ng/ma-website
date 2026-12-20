@@ -15,7 +15,7 @@ export default function GalleryPage() {
       <PageBanner
         lead="Photo"
         accent="gallery"
-        intro="The grounds, classrooms, studios, workshops and sports courts at Manna Academy. Select a photo to see it larger."
+        intro="The grounds, classrooms, studios, sports courts and graduation days at Manna Academy. Select a photo to see it larger."
         trail={[{ name: "Gallery", path: "/gallery" }]}
         shape="sphere"
       />

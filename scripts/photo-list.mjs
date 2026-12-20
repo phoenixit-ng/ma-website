@@ -1,6 +1,8 @@
 // The school's own photographs, in gallery order: [name on the site, source file, category, alt text].
 // Sources sit outside the repo in "manna school pics". `npm run photos` converts them to WebP.
 const A = "New folder";
+// Copies edited at the school's request: the bus and hall signs read "Manna Academy", not the old name.
+const EDITED = "Edited (Manna Academy name)";
 export const photoList = [
   ["campus-building-walkway", `${A} (7)/Building/Building-03.png`, "campus", "The main building, with a paved walkway and flower beds"],
   ["campus-building-front", `${A} (7)/Building/Building-02.png`, "campus", "Three floors of classrooms with blue window frames"],
@@ -11,10 +13,10 @@ export const photoList = [
   ["campus-lawn-flowers", `${A}/Garden/Garden-03.png`, "campus", "Flowers beside the lawn and covered seating"],
   ["campus-side-garden", `${A} (7)/Garden/Garden-01.png`, "campus", "The side garden with blue benches and a young pine"],
   ["campus-garden-rocks", `${A} (7)/Garden-Details/Garden-Details-02.png`, "campus", "A young pine tree planted among rocks"],
-  ["campus-parking", `${A} (8)/Parking/Parking-01.png`, "campus", "Covered parking bays with the school bus"],
-  ["school-bus", `${A} (8)/School-Van/School-Van-03.png`, "campus", "The school bus under a covered bay"],
-  ["assembly-hall", `${A} (7)/Assembly-Hall/Assembly-Hall-02.png`, "campus", "The assembly hall and its stepped stage"],
-  ["assembly-hall-stage", `${A} (7)/Assembly-Hall/Assembly-Hall-01.png`, "campus", "Sunlight across the assembly hall stage"],
+  ["campus-parking", `${EDITED}/Parking-01.png`, "campus", "Covered parking bays with the school bus"],
+  ["school-bus", `${EDITED}/School-Van-03.png`, "campus", "The school bus under a covered bay"],
+  ["assembly-hall", `${EDITED}/Assembly-Hall-02.png`, "campus", "The assembly hall and its stepped stage"],
+  ["assembly-hall-stage", `${EDITED}/Assembly-Hall-01.png`, "campus", "Sunlight across the assembly hall stage"],
 
   ["early-years-room", `${A}/Nursery/Nursery-01.png`, "early-years", "Early years room with play houses, a low table and small chairs"],
   ["early-years-play-mats", `${A}/Nursery/Nursery-03.png`, "early-years", "Play houses and coloured floor mats in the early years room"],
@@ -70,13 +72,13 @@ export const photoList = [
   ["volleyball-net", `${A}/Net-Court/Net-Court-03.png`, "sport", "Close view of the net on the volleyball court"],
 ].map(([stem, file, category, alt]) => ({ stem, file, category, alt }));
 
-// Photos that show pupils' faces. They are only built when the school has confirmed parental consent:
-// set pupilConsent to true, then run `npm run photos`.
-export const pupilConsent = false;
+// Photos that show pupils' faces. On 20 December 2026 the school confirmed that parents consented
+// before these were taken. Set pupilConsent to false and run `npm run photos` to take them all down.
+export const pupilConsent = true;
 export const pupilPhotos = [
   ["graduation-caps", `${A} (9)/3-Caps-Raised/3-Caps-Raised-01.jpg`, "Graduates raising their caps"],
   ["graduation-celebration", `${A} (9)/2-Celebration/2-Celebration-01.jpg`, "Graduates celebrating outside the school"],
-  ["graduation-class", `${A} (9)/6-Class-Portrait/6-Class-Portrait-01.jpg`, "The graduating class with a member of staff"],
+  ["graduation-class", `${A} (9)/6-Class-Portrait/6-Class-Portrait-01.jpg`, "The graduating class in white and blue gowns"],
   ["graduation-white-gowns", `${A} (9)/5-Graduates/5-Graduates-01.jpg`, "Graduates in white gowns"],
   ["nursery-graduation", `${A} (9)/1-Choir/1-Nursery Graduation-03 (2).jpg`, "Nursery pupils in yellow gowns at graduation"],
   ["pupils-presentation", `${A} (9)/4-Presentation/4-Presentation-01.jpg`, "Pupils presenting on stage"],

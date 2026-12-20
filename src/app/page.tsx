@@ -24,6 +24,7 @@ const INSIDE = [
   { stem: "art-studio", title: "Art studio", note: "Easels set out for painting" },
   { stem: "playground-slide", title: "Playground", note: "Slides, swings and trampolines in the shade" },
   { stem: "school-bus", title: "School bus", note: "Parked under the covered bays" },
+  { stem: "graduation-caps", title: "Graduation day", note: "Caps in the air at the end of the year" },
 ];
 
 export default function HomePage() {

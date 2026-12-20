@@ -7,6 +7,8 @@ import { Reveal } from "@/components/motion/reveal";
 import { getSchoolLife } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo/metadata";
 
+const YEAR_PHOTOS = ["graduation-caps", "nursery-graduation", "pupils-presentation"];
+
 export const metadata = pageMetadata("/school-life");
 
 function TagList({ title, items }: { title: string; items: string[] }) {
@@ -95,6 +97,13 @@ export default function SchoolLifePage() {
             ))}
           </ul>
         </div>
+        <ul className="mt-14 grid gap-4 sm:grid-cols-3 lg:gap-6">
+          {YEAR_PHOTOS.map((stem, index) => (
+            <Reveal as="li" key={stem} kind="clip" order={index} className="overflow-hidden rounded-3xl shadow-md">
+              <Photo stem={stem} sizes="(min-width: 640px) 30vw, 92vw" className="aspect-[3/2]" />
+            </Reveal>
+          ))}
+        </ul>
       </Block>
 
       <Block tint>

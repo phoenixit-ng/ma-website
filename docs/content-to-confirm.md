@@ -46,8 +46,8 @@ The site launches with draft copy written from two sources: the school's letterh
 | Policies and downloads for parents | Section hidden |
 | Real news, blog posts and upcoming events | Home news section hidden until there are three items |
 | Parent and former-student quotes, with written permission | Not used |
-| Recorded parental consent for photos showing pupils | Only photos without identifiable pupils are used. Six graduation and stage photos are listed in `scripts/photo-list.mjs`, waiting for this |
-| Photos of the science laboratories, library and sick bay | Not in the December 2026 set, so these are listed on Facilities without a photo |
+| Recorded parental consent for photos showing pupils | Confirmed by the school on 20 December 2026. Six graduation and stage photos are used; `pupilConsent` in `scripts/photo-list.mjs` takes them all down |
+| Photos of the science laboratories, library and sick bay | Requested from the school. Until they arrive, these are listed on Facilities without a photo |
 | Social media links (Facebook, X, Instagram) | Left out until the handles are confirmed |
 | Where parents check results after WordPress is retired | Results page hidden |
 
