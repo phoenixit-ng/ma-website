@@ -27,7 +27,7 @@ export function schoolLd() {
     slogan: site.motto,
     description: `${site.name} is a ${site.curriculum} school in Sabo GRA, Kaduna, teaching Prep-class, Nursery, Primary and Secondary on one campus.`,
     logo: absoluteUrl("/apple-icon.png"),
-    image: absoluteUrl("/photos/manna-campus-forecourt.jpg"),
+    image: absoluteUrl("/photos/basketball-court.webp"),
     email: site.email,
     telephone: site.phones.map(intlPhone),
     address: postalAddress,

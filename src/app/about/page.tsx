@@ -16,7 +16,7 @@ export default function AboutPage() {
         accent="Manna Academy"
         intro={about.intro}
         trail={[{ name: "About", path: "/about" }]}
-        photo="manna-campus-entrance-sign"
+        photo="campus-building-front"
       />
 
       <Block>
@@ -71,7 +71,7 @@ export default function AboutPage() {
       <Block tint>
         <div className="grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
           <Reveal kind="clip" className="overflow-hidden rounded-3xl shadow-glow">
-            <Photo stem="manna-campus-gate-crest" sizes="(min-width: 1024px) 40vw, 92vw" className="aspect-[4/3]" />
+            <Photo stem="campus-side-garden" sizes="(min-width: 1024px) 40vw, 92vw" className="aspect-[4/3]" />
           </Reveal>
           <Prose
             title="What we want every pupil to leave with"

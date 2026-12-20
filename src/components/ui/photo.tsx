@@ -3,7 +3,7 @@ import { cn } from "@/lib/cn";
 
 export function getPhoto(stem: string): PhotoData {
   const photo = photos[stem];
-  if (!photo) throw new Error(`Photo "${stem}" is not in the cleared set. Run npm run sync or pick another photo.`);
+  if (!photo) throw new Error(`Photo "${stem}" is not in the cleared set. Run npm run photos or pick another photo.`);
   return photo;
 }
 
@@ -24,19 +24,16 @@ type PhotoProps = {
 };
 
 /**
- * Serves the kit's pre-sized AVIF and WebP files. The largest candidate is the original JPEG, so the
- * browser never receives more pixels than the photo has. Layouts must keep it at or under that width.
+ * Serves pre-sized WebP files. The largest candidate is the photo's full size, so layouts must keep
+ * it at or under that width.
  */
 export function Photo({ stem, sizes, alt, priority, className, imgClassName }: PhotoProps) {
   const photo = getPhoto(stem);
-  const small = Math.min(400, photo.width);
-  const large = Math.min(800, photo.width);
   return (
     <picture className={cn("block", className)}>
-      <source type="image/avif" sizes={sizes} srcSet={srcset([photo.avif400, small], [photo.avif800, large])} />
       <img
         src={photo.src}
-        srcSet={srcset([photo.webp400, small], [photo.webp800, large], [photo.src, photo.width])}
+        srcSet={srcset([photo.webp400, 400], [photo.webp800, 800], [photo.src, photo.width])}
         sizes={sizes}
         width={photo.width}
         height={photo.height}

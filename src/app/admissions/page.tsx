@@ -20,7 +20,7 @@ export default function AdmissionsPage() {
         accent="How to apply"
         intro={admissions.intro}
         trail={[{ name: "Admissions", path: "/admissions" }]}
-        photo="manna-campus-entrance-sign"
+        photo="campus-entrance-garden"
       />
 
       <Block>

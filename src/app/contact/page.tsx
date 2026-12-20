@@ -63,7 +63,7 @@ export default function ContactPage() {
             </div>
           </div>
           <Reveal kind="clip" className="overflow-hidden rounded-3xl shadow-glow">
-            <Photo stem="manna-campus-gate-crest" sizes="(min-width: 1024px) 44vw, 92vw" priority className="aspect-[4/3]" />
+            <Photo stem="campus-building-walkway" sizes="(min-width: 1024px) 44vw, 92vw" priority className="aspect-[4/3]" />
           </Reveal>
         </div>
       </Block>

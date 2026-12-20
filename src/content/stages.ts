@@ -9,8 +9,8 @@ export const stages: Stage[] = [
     years: "Prep-class and Nursery",
     heading: ["Prep-class", "and Nursery"],
     summary: "A gentle start to school, built on play, language and number.",
-    photo: "manna-classroom-early-years",
-    photos: ["manna-classroom-early-years", "manna-classroom-yellow-wall"],
+    photo: "early-years-room",
+    photos: ["early-years-room", "playground-roundabout", "early-years-play-mats", "playground-climbing-frame"],
     day: "Nursery classes run from 7.30 am to 1.30 pm.",
     seoTitle: "Nursery school in Sabo GRA, Kaduna",
     seoDescription:
@@ -76,8 +76,8 @@ export const stages: Stage[] = [
     years: "Basic 1 to 6",
     heading: ["Primary", "Basic 1 to 6"],
     summary: "Six years of reading, writing, mathematics and the habit of asking questions.",
-    photo: "manna-library-reading",
-    photos: ["manna-library-reading", "manna-classroom-yellow-wall", "manna-library-shelves"],
+    photo: "art-studio",
+    photos: ["art-studio", "craft-model-house", "classroom-windows"],
     day: "Primary classes run from 7.30 am to 2.00 pm.",
     seoTitle: "Primary school in Kaduna, Basic 1 to 6",
     seoDescription:
@@ -135,8 +135,8 @@ export const stages: Stage[] = [
     years: "Basic 7 to 9",
     heading: ["Junior secondary", "Basic 7 to 9"],
     summary: "Laboratory science, technology and the first steps towards independent study.",
-    photo: "manna-lab-benches",
-    photos: ["manna-lab-benches", "manna-lab-physics-wall", "manna-lab-demo-hands"],
+    photo: "computer-room",
+    photos: ["computer-room", "keyboard-wall", "drawing-set-square"],
     day: "Secondary classes run from 7.30 am to 2.30 pm.",
     seoTitle: "Junior secondary school in Kaduna, Basic 7 to 9",
     seoDescription:
@@ -183,8 +183,8 @@ export const stages: Stage[] = [
     years: "SS 1 to 3",
     heading: ["Senior secondary", "SS 1 to 3"],
     summary: "Preparation for final examinations, and a plan for what comes after school.",
-    photo: "manna-classroom-secondary",
-    photos: ["manna-classroom-secondary", "manna-lab-chemistry-wall", "manna-library-wide"],
+    photo: "classroom-rows",
+    photos: ["classroom-rows", "business-classroom", "computer-room-side"],
     day: "Secondary classes run from 7.30 am to 2.30 pm.",
     seoTitle: "Senior secondary school in Kaduna, SS 1 to 3",
     seoDescription:

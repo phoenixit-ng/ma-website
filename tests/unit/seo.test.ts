@@ -89,7 +89,7 @@ describe("sitemap and robots", () => {
   it("attaches photos to pages for the image sitemap", async () => {
     const primary = (await sitemap()).find((entry) => entry.url.endsWith("/academics/primary"));
     expect(primary?.images?.length).toBeGreaterThan(0);
-    expect(primary?.images?.[0]).toMatch(/^https:\/\/.+\/photos\/.+\.jpg$/);
+    expect(primary?.images?.[0]).toMatch(/^https:\/\/.+\/photos\/.+\.webp$/);
   });
 
   it("points robots at the sitemap and keeps API routes out", () => {

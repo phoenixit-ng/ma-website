@@ -12,6 +12,7 @@
     "test": "vitest run",
     "e2e": "playwright test",
     "sync": "node scripts/sync-brand.mjs",
+    "photos": "node scripts/build-photos.mjs",
     "scan": "python ../manna-academy-brand/14-Source-Files/build-scripts/scan_text.py src"
   },
   "engines": { "node": ">=20.9.0" },

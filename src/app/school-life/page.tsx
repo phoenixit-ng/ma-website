@@ -33,7 +33,7 @@ export default function SchoolLifePage() {
         accent="life"
         intro={life.intro}
         trail={[{ name: "School life", path: "/school-life" }]}
-        photo="manna-model-scissor-lift"
+        photo="courtside-seats"
         shape="star"
       />
 

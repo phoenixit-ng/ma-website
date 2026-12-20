@@ -29,7 +29,9 @@ Node 20.9 or later. The tests use Playwright's Chromium (`npx playwright install
 | `src/components/scenes/` | The home page's scroll scenes |
 | `src/components/motion/` | Particle sky, smooth scrolling, reveals, and the motion tier that decides what a device gets |
 | `src/proxy.ts`, `redirects.json`, `gone.json` | Old WordPress addresses: redirects in one hop, and 410 for the five spam posts |
-| `scripts/sync-brand.mjs` | Copies tokens, fonts, logos, share images and cleared photos from the brand kit |
+| `scripts/sync-brand.mjs` | Copies tokens, fonts, logos and plain share images from the brand kit |
+| `scripts/photo-list.mjs` | The photos on the site: source file, name, category and alt text |
+| `scripts/build-photos.mjs` | `npm run photos`: converts those photos to WebP and rebuilds the share images |
 
 ## Editing content
 

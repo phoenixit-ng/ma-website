@@ -7,9 +7,9 @@ import { RingWipe } from "@/components/motion/ring-wipe";
 import { useGsapScene } from "@/components/motion/use-gsap-scene";
 
 const WINDOW_PHOTOS = [
-  { stem: "manna-campus-dusk-garden", caption: "The main building and front garden." },
-  { stem: "manna-lab-benches", caption: "Science laboratories set up for practical work." },
-  { stem: "manna-library-wide", caption: "A library with room to read." },
+  { stem: "campus-building-walkway", caption: "The main building and its garden walkway." },
+  { stem: "computer-room", caption: "A computer room ready for the next class." },
+  { stem: "basketball-court", caption: "Courts for basketball, volleyball and badminton." },
 ];
 
 // The seal's rings: Manna Blue and gold, thinning as they move outward.

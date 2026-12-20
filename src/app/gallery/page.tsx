@@ -6,20 +6,16 @@ import { pageMetadata } from "@/lib/seo/metadata";
 
 export const metadata = pageMetadata("/gallery");
 
-// Exterior first, then rooms, then learning, so the wall reads like a walk through the school.
-const ORDER = ["exterior", "classroom", "science", "library", "learning", "facilities"];
-
 export default function GalleryPage() {
-  const stems = Object.values(photos)
-    .sort((a, b) => ORDER.indexOf(a.category) - ORDER.indexOf(b.category) || a.stem.localeCompare(b.stem))
-    .map((photo) => photo.stem);
+  // The photo list is already in the order of a walk through the school.
+  const stems = Object.keys(photos);
 
   return (
     <>
       <PageBanner
         lead="Photo"
         accent="gallery"
-        intro="The buildings, classrooms, laboratories and library at Manna Academy. Select a photo to see it larger."
+        intro="The grounds, classrooms, studios, workshops and sports courts at Manna Academy. Select a photo to see it larger."
         trail={[{ name: "Gallery", path: "/gallery" }]}
         shape="sphere"
       />

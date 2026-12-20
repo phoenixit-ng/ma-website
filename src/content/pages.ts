@@ -11,7 +11,7 @@ export const pages: PageMeta[] = [
       "Manna Academy is a private Nigerian-British curriculum school in Sabo GRA, Kaduna. Prep-class, Nursery, Primary and Secondary on one campus. Book a visit.",
     published: true,
     index: true,
-    photos: ["manna-campus-dusk-garden", "manna-lab-benches", "manna-library-wide", "manna-campus-forecourt"],
+    photos: ["campus-building-walkway", "computer-room", "basketball-court", "early-years-room"],
   },
   {
     path: "/about",
@@ -20,7 +20,7 @@ export const pages: PageMeta[] = [
       "The story, vision, mission and values of Manna Academy, a Nigerian-British curriculum school in Sabo GRA, Kaduna.",
     published: true,
     index: true,
-    photos: ["manna-campus-entrance-sign", "manna-campus-gate-crest"],
+    photos: ["campus-building-front", "campus-side-garden"],
   },
   {
     path: "/academics",
@@ -50,10 +50,10 @@ export const pages: PageMeta[] = [
     path: "/school-life",
     title: "School life: clubs, sport and events",
     description:
-      "Robotics, practical science, sport, music and the events that fill the year at Manna Academy, Kaduna.",
+      "Robotics, trade skills, sport, music and the events that fill the year at Manna Academy, Kaduna.",
     published: true,
     index: true,
-    photos: ["manna-model-scissor-lift", "manna-lab-demo-hands", "manna-model-car"],
+    photos: ["courtside-seats", "workshop-tools", "fashion-studio", "business-classroom"],
   },
   {
     path: "/facilities",
@@ -62,12 +62,12 @@ export const pages: PageMeta[] = [
       "Science laboratories, a library and e-library, classrooms, a sick bay and sports courts at Manna Academy in Sabo GRA, Kaduna.",
     published: true,
     index: true,
-    photos: ["manna-lab-benches", "manna-library-wide", "manna-classroom-early-years", "manna-sick-bay", "manna-campus-forecourt"],
+    photos: ["basketball-court", "computer-room", "fashion-studio", "art-studio", "playground-slide"],
   },
   {
     path: "/gallery",
     title: "Gallery: photographs of the campus",
-    description: "Photographs of the Manna Academy campus in Kaduna: the buildings, classrooms, laboratories and library.",
+    description: "Photographs of the Manna Academy campus in Kaduna: the grounds, classrooms, studios, workshops, playground and sports courts.",
     published: true,
     index: true,
   },
@@ -78,7 +78,7 @@ export const pages: PageMeta[] = [
       "How to apply for a place at Manna Academy, Kaduna: visit the school, register, sit a placement assessment and agree a start date. Apply online.",
     published: true,
     index: true,
-    photos: ["manna-campus-entrance-sign"],
+    photos: ["campus-entrance-garden"],
   },
   {
     path: "/news",
@@ -109,7 +109,7 @@ export const pages: PageMeta[] = [
       "Call, email or visit Manna Academy at Plot C2A Hakimi Road, off Kachia Road, Sabo GRA, Kaduna. Book a visit or send an enquiry.",
     published: true,
     index: true,
-    photos: ["manna-campus-gate-crest"],
+    photos: ["campus-building-walkway"],
   },
   {
     path: "/privacy",

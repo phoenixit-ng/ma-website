@@ -1,6 +1,6 @@
 import { ApplyBand, Block } from "@/components/site/blocks";
 import { PageBanner } from "@/components/site/page-banner";
-import { Photo } from "@/components/ui/photo";
+import { getPhoto, Photo } from "@/components/ui/photo";
 import { Reveal } from "@/components/motion/reveal";
 import { getAlsoOnCampus, getFacilities } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo/metadata";
@@ -16,11 +16,14 @@ export default function FacilitiesPage() {
         accent="and campus"
         intro="Nursery, Primary and Secondary share one site in Sabo GRA, with laboratories, a library, sports courts and standby power so that lessons carry on when the mains supply does not."
         trail={[{ name: "Facilities", path: "/facilities" }]}
-        photo="manna-campus-forecourt"
+        photo="basketball-court"
       />
 
       {facilities.map((facility, index) => {
-        const [main, ...others] = facility.photos;
+        // A small photo would blur at the large size, so a set without a large one is shown as a pair.
+        const large = getPhoto(facility.photos[0]).width >= 800;
+        const main = large ? facility.photos[0] : null;
+        const others = large ? facility.photos.slice(1) : facility.photos;
         return (
           <Block key={facility.slug} id={facility.slug} tint={index % 2 === 1}>
             <div className="grid items-start gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
@@ -29,9 +32,11 @@ export default function FacilitiesPage() {
                 <p className="mt-4 max-w-[40ch] text-[1.125rem] leading-[1.65] text-ink-soft">{facility.summary}</p>
               </Reveal>
               <div className="grid gap-4 sm:grid-cols-2 lg:gap-6">
-                <Reveal kind="clip" className="overflow-hidden rounded-3xl shadow-glow sm:col-span-2">
-                  <Photo stem={main} sizes="(min-width: 1024px) 52vw, 92vw" className="aspect-[3/2]" />
-                </Reveal>
+                {main ? (
+                  <Reveal kind="clip" className="overflow-hidden rounded-3xl shadow-glow sm:col-span-2">
+                    <Photo stem={main} sizes="(min-width: 1024px) 52vw, 92vw" className="aspect-[3/2]" />
+                  </Reveal>
+                ) : null}
                 {others.slice(0, 2).map((stem, position) => (
                   <Reveal
                     key={stem}

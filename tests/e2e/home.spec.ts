@@ -48,16 +48,16 @@ test("statement scene carries its heading and sentence", async ({ page }) => {
   await expect(statement).toContainText("one school walks the whole way with your family");
 });
 
-test("the photo card steps through the campus, laboratories and library", async ({ page }) => {
+test("the photo card steps through the campus, computer room and courts", async ({ page }) => {
   // Scrolls through three long pinned scenes, which is slow when the whole suite runs at once.
   test.setTimeout(150_000);
   await page.goto("/");
   const card = page.locator("[data-scene='growing-card']");
-  for (const label of ["The campus", "The laboratories", "The library"]) {
+  for (const label of ["The campus", "The computer room", "The sports courts"]) {
     await expect(card.getByText(label, { exact: true })).toBeAttached();
   }
   const seen = await wheelUntil(page, async () =>
-    card.getByText("The laboratories", { exact: true }).evaluate((node) => {
+    card.getByText("The computer room", { exact: true }).evaluate((node) => {
       const box = node.getBoundingClientRect();
       const visible = box.top >= 0 && box.bottom <= window.innerHeight && box.width > 0;
       let opacity = 1;

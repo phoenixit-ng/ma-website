@@ -19,7 +19,7 @@ export default function AcademicsPage() {
         accent="Prep-class to SS 3"
         intro="One school for the whole of a child's education in Kaduna. Each stage builds on the last, so nothing has to be learned twice and nobody starts again among strangers."
         trail={[{ name: "Academics", path: "/academics" }]}
-        photo="manna-lab-chemistry-wall"
+        photo="classroom-windows"
         shape="cube"
       />
 

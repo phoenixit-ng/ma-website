@@ -12,18 +12,18 @@ import { pageMetadata } from "@/lib/seo/metadata";
 export const metadata = pageMetadata("/");
 
 const CAMPUS = [
-  { stem: "manna-campus-forecourt", label: "The campus" },
-  { stem: "manna-lab-chemistry-wall", label: "The laboratories" },
-  { stem: "manna-library-wide", label: "The library" },
+  { stem: "campus-building-walkway", label: "The campus" },
+  { stem: "computer-room", label: "The computer room" },
+  { stem: "basketball-court", label: "The sports courts" },
 ];
 
 const INSIDE = [
-  { stem: "manna-campus-entrance-sign", title: "Main entrance", note: "Hakimi Road, Sabo GRA" },
-  { stem: "manna-lab-benches", title: "Science laboratory", note: "Benches set up for practical work" },
-  { stem: "manna-library-shelves", title: "Library", note: "Shelves, desks and quiet corners" },
-  { stem: "manna-classroom-early-years", title: "Early years", note: "Bright rooms for the youngest classes" },
-  { stem: "manna-model-scissor-lift", title: "Student projects", note: "A hydraulic lift designed and built by pupils" },
-  { stem: "manna-campus-front-buses", title: "School buses", note: "Waiting at the front of the main building" },
+  { stem: "campus-entrance-garden", title: "Front garden", note: "Lawn, benches and flags at the entrance" },
+  { stem: "early-years-room", title: "Early years", note: "Play houses, soft mats and small chairs" },
+  { stem: "fashion-studio", title: "Fashion studio", note: "Sewing machines and a long cutting table" },
+  { stem: "art-studio", title: "Art studio", note: "Easels set out for painting" },
+  { stem: "playground-slide", title: "Playground", note: "Slides, swings and trampolines in the shade" },
+  { stem: "school-bus", title: "School bus", note: "Parked under the covered bays" },
 ];
 
 export default function HomePage() {

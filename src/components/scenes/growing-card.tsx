@@ -9,7 +9,7 @@ export type GrowingCardItem = { stem: string; label: string };
 
 /**
  * A card that grows from small to nearly full screen, steps through its photos, then shrinks away.
- * The photos are only about 1,072 px wide, so each one sits at its real size over a blurred,
+ * Each photo sits at up to 1,072 px wide over a blurred,
  * lightened copy of itself that fills the rest of the card.
  *
  * Without the full motion tier the same photos are a plain stack of figures.
@@ -87,7 +87,7 @@ export function GrowingCard({ items }: { items: GrowingCardItem[] }) {
               />
               <div className="absolute inset-0 bg-white/50" />
               <div className="absolute inset-0 grid place-items-center p-[4%]">
-                {/* As wide as the photo's real size and the screen height allow, never wider. */}
+                {/* As wide as the screen height allows, up to 1,072 px. */}
                 <div className="w-[min(100%,1072px,calc((100dvh-var(--header-h)-14rem)*1.5))]">
                   <div className="overflow-hidden rounded-2xl shadow-xl">
                     <Photo stem={item.stem} sizes="(min-width: 1112px) 1072px, 88vw" className="aspect-[3/2]" />
