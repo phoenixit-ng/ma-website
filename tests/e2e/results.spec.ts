@@ -90,7 +90,7 @@ test("finds a result, opens the card and offers the PDF", async ({ page }) => {
   );
   const download = page.waitForEvent("download");
   await page.getByRole("button", { name: "Download the PDF" }).click();
-  expect((await download).suggestedFilename()).toBe("report-card.pdf");
+  expect((await download).suggestedFilename()).toBe("Ada-Test.pdf");
   await page.getByRole("button", { name: "Back to the list" }).click();
   await expect(page.getByRole("button", { name: "View result" })).toBeVisible();
 });

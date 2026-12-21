@@ -61,9 +61,26 @@ export function Footer() {
       </div>
 
       <div className="wrap flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-blue-200 py-6 text-sm text-ink-soft">
-        <p>
-          © {year} {site.name} ({site.place}). {site.curriculum}.
-        </p>
+        <div className="flex flex-col gap-1">
+          <p>
+            © {year} {site.name} ({site.place}). {site.curriculum}.
+          </p>
+          <p>
+            Built with{" "}
+            <span role="img" aria-label="love">
+              ❤️
+            </span>{" "}
+            by{" "}
+            <a
+              href="https://phoenixitng.com"
+              target="_blank"
+              rel="noopener"
+              className="font-semibold underline-offset-4 hover:text-brand hover:underline"
+            >
+              PhoenixITNg
+            </a>
+          </p>
+        </div>
         <div className="flex gap-5">
           <a href={site.portalUrl} className="underline-offset-4 hover:text-brand hover:underline">
             Parent portal

@@ -10,6 +10,7 @@ import { FALLBACK, failureMessage, type ServerReply } from "@/components/forms/f
 import { Turnstile } from "@/components/forms/turnstile";
 import { HONEYPOT_FIELD } from "@/lib/forms/schemas";
 import type { ReportCard as Card, ResultSummary } from "@/lib/results/portal";
+import { reportFileName } from "@/lib/results/filename";
 import { resultLookupSchema, type ResultLookupData, type ResultLookupInput } from "@/lib/results/schema";
 import { ReportCard } from "./report-card";
 
@@ -109,7 +110,7 @@ export function ResultsLookup() {
         const url = URL.createObjectURL(await response.blob());
         const link = document.createElement("a");
         link.href = url;
-        link.download = "report-card.pdf";
+        link.download = reportFileName(found?.student.name ?? "");
         document.body.appendChild(link);
         link.click();
         link.remove();
