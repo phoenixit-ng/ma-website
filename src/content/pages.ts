@@ -98,7 +98,7 @@ export const pages: PageMeta[] = [
     path: "/parents",
     title: "Parents: portal, school day and results",
     description:
-      "Information for Manna Academy parents: the parent portal, school hours, attendance and how to check results.",
+      "Information for Manna Academy parents: the Manna Portal, school hours, attendance and how to check results.",
     published: true,
     index: true,
   },

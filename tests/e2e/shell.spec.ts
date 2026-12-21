@@ -27,7 +27,7 @@ test("header offers the four entry points", async ({ page }) => {
   const header = page.locator("header").first();
   await expect(header.getByRole("link", { name: "Apply now" })).toBeVisible();
   await expect(header.getByRole("link", { name: "Contact", exact: true })).toBeVisible();
-  await expect(header.getByRole("link", { name: "Parent portal" })).toHaveAttribute("href", "https://portal.mannaacademy.sch.ng");
+  await expect(header.getByRole("link", { name: "Manna Portal" })).toHaveAttribute("href", "https://portal.mannaacademy.sch.ng/site/login");
   await expect(header.getByRole("link", { name: "Check results" })).toBeVisible();
 });
 

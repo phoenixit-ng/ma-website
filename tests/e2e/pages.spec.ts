@@ -131,9 +131,9 @@ test.describe("school life, admissions, facilities, gallery, parents, contact", 
   test("the parents page explains results and links to the portal", async ({ page }) => {
     await page.goto("/parents");
     await expect(page.locator("#results")).toBeVisible();
-    await expect(page.getByRole("main").getByRole("link", { name: /parent portal/i }).first()).toHaveAttribute(
+    await expect(page.getByRole("main").getByRole("link", { name: /manna portal/i }).first()).toHaveAttribute(
       "href",
-      "https://portal.mannaacademy.sch.ng",
+      "https://portal.mannaacademy.sch.ng/site/login",
     );
     await expect(page.getByRole("main")).toContainText("7.30 am to 2.00 pm");
   });

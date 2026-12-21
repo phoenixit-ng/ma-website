@@ -19,7 +19,7 @@ export default async function ParentsPage() {
       <PageBanner
         lead="For"
         accent="parents"
-        intro="The practical things: the parent portal, the school day, what we ask of families, and how to check results."
+        intro="The practical things: the Manna Portal, the school day, what we ask of families, and how to check results."
         trail={[{ name: "Parents", path: "/parents" }]}
         shape="sphere"
       />
@@ -48,13 +48,13 @@ export default async function ParentsPage() {
       <Block className="pt-0">
         <Reveal className="flex flex-col items-start justify-between gap-8 rounded-3xl bg-brand p-[clamp(1.75rem,5vw,4rem)] text-white lg:flex-row lg:items-center">
           <div>
-            <h2 className="font-display text-[clamp(1.8rem,1.2rem+2.4vw,3.25rem)] leading-[1.05] font-bold">Parent portal</h2>
+            <h2 className="font-display text-[clamp(1.8rem,1.2rem+2.4vw,3.25rem)] leading-[1.05] font-bold">Manna Portal</h2>
             <p className="mt-3 max-w-[50ch] text-[1.125rem] text-blue-100">
               Sign in with the details the school gave you to follow your child's records.
             </p>
           </div>
           <Button href={site.portalUrl} size="lg" arrow>
-            Open the parent portal
+            Open the Manna Portal
           </Button>
         </Reveal>
       </Block>

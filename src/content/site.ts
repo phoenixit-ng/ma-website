@@ -11,7 +11,7 @@ export const site: Site = {
   addressLines: ["Plot C2A Hakimi Road, off Kachia Road", "Sabo GRA, Kaduna, Nigeria"],
   phones: ["0802 271 4004", "0912 904 0404", "0809 044 4402"],
   email: "info@mannaacademy.sch.ng",
-  portalUrl: "https://portal.mannaacademy.sch.ng",
+  portalUrl: "https://portal.mannaacademy.sch.ng/site/login",
   geo: { lat: 10.44900227, lng: 7.46425266 },
 };
 

@@ -4,7 +4,7 @@ import redirects from "../../redirects.json";
 import { isPublished, sanitiseBody } from "@/lib/content";
 import { resolveLegacy } from "@/lib/redirects";
 
-const PORTAL = "https://portal.mannaacademy.sch.ng";
+const PORTAL = "https://portal.mannaacademy.sch.ng/site/login";
 
 describe("redirect map", () => {
   it("sends every old address to a published page or to the portal", () => {

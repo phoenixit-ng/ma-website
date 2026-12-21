@@ -83,7 +83,7 @@ export function Footer() {
         </div>
         <div className="flex gap-5">
           <a href={site.portalUrl} className="underline-offset-4 hover:text-brand hover:underline">
-            Parent portal
+            Manna Portal
           </a>
           {isPublished("/privacy") ? (
             <Link href="/privacy" className="underline-offset-4 hover:text-brand hover:underline">

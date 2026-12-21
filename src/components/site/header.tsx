@@ -80,7 +80,7 @@ export function Header() {
               href={site.portalUrl}
               className="hidden rounded-full px-3 py-2 text-sm font-semibold text-ink transition-colors duration-150 hover:text-brand min-[1400px]:block"
             >
-              Parent portal
+              Manna Portal
             </a>
             <Link
               href={RESULTS_HREF}
@@ -152,7 +152,7 @@ export function Header() {
                     </Button>
                     <div className="mt-2 grid grid-cols-2 gap-3">
                       <a href={site.portalUrl} className="rounded-xl bg-tint px-4 py-3 text-center text-[0.9375rem] font-semibold text-brand">
-                        Parent portal
+                        Manna Portal
                       </a>
                       <Link
                         href={RESULTS_HREF}

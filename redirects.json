@@ -13,7 +13,7 @@
   },
   {
     "from": "/portal",
-    "to": "https://portal.mannaacademy.sch.ng"
+    "to": "https://portal.mannaacademy.sch.ng/site/login"
   },
   {
     "from": "/about-us",
