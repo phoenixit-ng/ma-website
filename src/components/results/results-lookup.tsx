@@ -13,7 +13,8 @@ import type { ReportCard as Card, ResultSummary } from "@/lib/results/portal";
 import { resultLookupSchema, type ResultLookupData, type ResultLookupInput } from "@/lib/results/schema";
 import { ReportCard } from "./report-card";
 
-const EMPTY: ResultLookupInput = { regNo: "", dob: "", [HONEYPOT_FIELD]: "" };
+const SIDE_BY_SIDE = "sm:grid sm:row-span-4 sm:grid-rows-subgrid sm:gap-y-2";
+const EMPTY: ResultLookupInput ={ regNo: "", dob: "", [HONEYPOT_FIELD]: "" };
 
 type Found = { student: { name: string; admissionNo: string }; results: ResultSummary[] };
 type Opened = { examId: number; card: Card };
@@ -180,13 +181,16 @@ export function ResultsLookup() {
   }
 
   return (
-    <form noValidate onSubmit={handleSubmit(search)} className="grid max-w-xl gap-5">
-      <Field id={`${uid}-reg`} label="Registration number" hint="As it appears on your child's school records." error={errors.regNo?.message}>
-        {(control) => <input type="text" autoComplete="off" spellCheck={false} {...control} {...register("regNo")} />}
-      </Field>
-      <Field id={`${uid}-dob`} label="Date of birth" error={errors.dob?.message}>
-        {(control) => <input type="date" max={new Date().toISOString().slice(0, 10)} {...control} {...register("dob")} />}
-      </Field>
+    <form noValidate onSubmit={handleSubmit(search)} className="flex max-w-xl flex-col gap-5">
+      {/* Each field is a subgrid over four rows (label, hint, box, error) so the two boxes stay level side by side. */}
+      <div className="grid gap-5 sm:grid-cols-[minmax(0,1fr)_13rem] sm:grid-rows-[repeat(4,auto)] sm:gap-x-5 sm:gap-y-2">
+        <Field id={`${uid}-reg`} label="Registration number" hint="As it appears on your child's school records." error={errors.regNo?.message} className={SIDE_BY_SIDE}>
+          {(control) => <input type="text" autoComplete="off" spellCheck={false} {...control} {...register("regNo")} />}
+        </Field>
+        <Field id={`${uid}-dob`} label="Date of birth" hint="Day, month and year." error={errors.dob?.message} className={SIDE_BY_SIDE}>
+          {(control) => <input type="date" max={new Date().toISOString().slice(0, 10)} {...control} {...register("dob")} />}
+        </Field>
+      </div>
 
       {/* Honeypot: hidden from people and from assistive technology. */}
       <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
